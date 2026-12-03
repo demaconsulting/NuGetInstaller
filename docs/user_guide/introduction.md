@@ -222,7 +222,8 @@ nuget-installer --unknown-flag
 Argument errors, and a log file that cannot be opened, are found before `--silent` and `--log`
 take effect, so they are always printed and never logged. Errors that the tool reports while it
 runs, such as a missing packages.config or a results file that cannot be written, follow
-`--silent` and `--log`. Every error exits with code 1.
+`--silent` and `--log`. Argument and runtime errors exit with code 1; the `help` command is the
+exception and exits with code 2 for an unknown topic or a wrong help argument (see *Exit Codes*).
 
 The folders of the `--log` and `--results` files are created when they do not exist.
 
