@@ -15,6 +15,8 @@ sections:
           The installer must resolve each package and place its contents in the
           local output directory so that downstream build processes can reference
           the package files directly.
+        children:
+          - NuGetInstaller-OTS-NuGetCaching-Resolve
         tests:
           - PackageInstaller_InstallAsync_DefaultNaming_ExtractsPackageToVersionedFolder
 

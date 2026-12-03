@@ -21,11 +21,13 @@ Local items:
 
 - **NuGetInstaller**: system, subsystem, and unit design for all local components.
 
-OTS items (the HelpCards runtime library, and build-time and pipeline tools) are also in scope;
-each has integration and usage design documented under `docs/design/ots/`:
+OTS items are also in scope; each has integration and usage design documented under
+`docs/design/ots/` (runtime OTS) or `docs/design/ots/tools/` (OTS tools):
 
-- **BuildMark**, **FileAssert**, **HelpCards**, **Pandoc**, **ReqStream**, **ReviewMark**,
-  **SarifMark**, **SonarMark**, **SysML2Tools**, **VersionMark**, **WeasyPrint**, **xUnit**.
+- **Runtime OTS**: **HelpCards**, **NuGet.Caching**, **TestResults**.
+- **OTS tools**: **BuildMark**, **CanvasNet**, **FileAssert**, **LintMark**, **Pandoc**,
+  **ReqStream**, **ReviewMark**, **SarifMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
+  **TextLint**, **VersionMark**, **WeasyPrint**, **xUnit**, **YamlLint**.
 
 The following topics are out of scope:
 
@@ -40,12 +42,10 @@ The software structure is modeled in SysML2 under `docs/sysml2/` and rendered to
 diagram below by SysML2Tools as part of the build pipeline. AI agents should query the
 SysML2 model directly (see the `sysml2tools-query` skill) rather than parsing this
 diagram or the prose below. The model covers the `NuGetInstaller` system and its
-subsystems/units. HelpCards, the one runtime OTS library that is modeled, is declared in
-`docs/sysml2/model/ots.sysml` and drawn in the OTS view of the *OTS Integration Design*
-rather than in the overview below. The OTS build-time and pipeline tools listed above are
-not modeled as SysML2 parts because they are not runtime dependencies of the shipped
-system — their integration and usage are documented as prose design under
-`docs/design/ots/` instead.
+subsystems/units. The runtime OTS libraries are declared in `docs/sysml2/model/ots.sysml` and
+are parts of the system, with a dependency from each unit that uses one. The OTS tools are
+declared in `docs/sysml2/model/tools.sysml` as parts of the `Toolchain`, which the
+*OTS Software Integration Design* draws; they never ship with the system.
 
 ![Software Structure](SoftwareStructureView.svg)
 
@@ -104,13 +104,13 @@ Each in-house software item has corresponding artifacts in parallel directory tr
 - Source code: `src/{SystemName}/.../{Item}.cs` (PascalCase for C#)
 - Tests: `test/{SystemName}.Tests/.../{Item}Tests.cs` (PascalCase for C#)
 
-OTS items have integration and usage design docs at `docs/design/ots/{ots-name}.md` describing
-how the NuGet Installer integrates each third-party tool or library; their artifacts sit
-parallel to system folders:
+OTS items have integration and usage design docs describing how the NuGet Installer integrates
+each third-party library or tool; their artifacts sit parallel to system folders, with OTS tools
+in an extra `tools/` folder:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml`
-- Design: `docs/design/ots/{ots-name}.md`
-- Verification: `docs/verification/ots/{ots-name}.md`
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml`, `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Design: `docs/design/ots/{ots-name}.md`, `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/{ots-name}.md`, `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets for all items are defined in `.reviewmark.yaml` at the repository root.
 

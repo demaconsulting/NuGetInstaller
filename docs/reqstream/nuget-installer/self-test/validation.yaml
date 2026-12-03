@@ -40,6 +40,8 @@ sections:
         justification: |
           TRX format is compatible with MSTest and ReqStream requirements traceability tools,
           enabling self-validation results to be fed directly into pipeline tooling.
+        children:
+          - NuGetInstaller-OTS-TestResults-Trx
         tests:
           - Validation_Run_WithTrxResultsFile_WritesTrxFile
 
@@ -50,6 +52,8 @@ sections:
         justification: |
           JUnit XML format is compatible with many CI tools and enables self-validation
           results to be consumed by pipeline tooling without additional conversion steps.
+        children:
+          - NuGetInstaller-OTS-TestResults-JUnit
         tests:
           - Validation_Run_WithXmlResultsFile_WritesXmlFile
 

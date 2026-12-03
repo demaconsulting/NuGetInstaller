@@ -12,4 +12,7 @@ package NuGetInstaller_PackageInstaller {
             requirementFiles = ("docs/reqstream/nuget-installer/nuget/package-installer.yaml");
         }
     }
+
+    // Resolves and caches each package through the NuGet global package cache
+    dependency PackageInstaller to OtsDependencies::NuGetCaching;
 }

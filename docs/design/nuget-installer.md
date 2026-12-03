@@ -114,18 +114,10 @@ per `software-items.md` these are treated as OTS Software Items rather than Shar
   `help` command. Consumed only by the HelpCommand unit of the CLI subsystem; see the *HelpCards OTS Design*
   (`docs/design/ots/help-cards.md`).
 
-`DemaConsulting.NuGet.Caching` and `DemaConsulting.TestResults` do not have a dedicated
-`docs/design/ots/{ots-name}.md` integration-design entry of their own; their interaction detail
-lives in the consuming unit/subsystem design pages referenced above.
-
-### Build-Pipeline OTS Tools
-
-The system's build, test, documentation, and compliance pipeline depends on eleven additional
-OTS tools (BuildMark, FileAssert, Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark,
-SysML2Tools, VersionMark, WeasyPrint, and xUnit). These are development-time dependencies only —
-they are not linked into, or shipped with, the published tool. See the *OTS Integration Design*
-(`docs/design/ots.md`) for the overall integration strategy and the per-item design pages under
-`docs/design/ots/` for details of each tool.
+The *NuGet.Caching OTS Design* (`docs/design/ots/nuget-caching.md`) and the *TestResults OTS Design*
+(`docs/design/ots/test-results.md`) describe the integration of the other two packages. The tools that
+build, test, and document the system never ship with it; they are parts of the `Toolchain` described in
+the *OTS Software Integration Design* (`docs/design/ots.md`).
 
 ### Shared Packages
 

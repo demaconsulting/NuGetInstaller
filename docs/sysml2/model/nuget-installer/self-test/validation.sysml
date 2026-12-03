@@ -12,4 +12,7 @@ package NuGetInstaller_Validation {
             requirementFiles = ("docs/reqstream/nuget-installer/self-test/validation.yaml");
         }
     }
+
+    // Records the self-validation results and writes them as TRX or JUnit XML
+    dependency Validation to OtsDependencies::TestResults;
 }

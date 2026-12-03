@@ -5,6 +5,7 @@ package NuGetInstaller {
     public import NuGetInstaller_SelfTestSubsystem::*;
     public import NuGetInstaller_UtilitiesSubsystem::*;
     private import SoftwareItemMetadata::*;
+    private import OtsDependencies::*;
 
     doc
     /*
@@ -28,5 +29,8 @@ package NuGetInstaller {
         part nuget : NuGetSubsystem;
         part selfTest : SelfTestSubsystem;
         part utilities : UtilitiesSubsystem;
+        part helpCards : HelpCards;
+        part nuGetCaching : NuGetCaching;
+        part testResults : TestResults;
     }
 }
