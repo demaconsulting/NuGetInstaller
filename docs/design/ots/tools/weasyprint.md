@@ -28,10 +28,9 @@ WeasyPrint is installed as a .NET local tool via the package `demaconsulting.wea
 in `.config/dotnet-tools.json` and restored with `dotnet tool restore`. It is configured
 entirely through command-line arguments — the input HTML file path and the output PDF file
 path — with no separate WeasyPrint configuration files used in this project. The tool is
-invoked once per document collection after Pandoc has produced the HTML. The CI workflow
-installs Python via `actions/setup-python` to satisfy the WeasyPrintTool's internal Python
-dependency; the WeasyPrint Python library and its CSS rendering dependencies (Pango, Cairo,
-fontconfig) must be present in the runner image.
+invoked once per document collection after Pandoc has produced the HTML. The tool package
+carries the WeasyPrint runtime it needs, so the CI workflow sets up no separate Python
+environment.
 
 The generated PDF files are validated by FileAssert assertions and uploaded as release
 artifacts. No WeasyPrint NuGet dependencies are propagated to the main source project or the
