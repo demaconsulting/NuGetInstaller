@@ -153,6 +153,7 @@ sections:
         tests:
           - NuGetInstaller_UnknownArgument_InvalidFlag_ReturnsNonZeroExitCode
           - NuGetInstaller_UnknownArgument_InvalidFlag_ReportsErrorMessage
+          - NuGetInstaller_LogFlag_FollowedByOption_ReportsMissingValue
 
       - id: NuGetInstaller-System-ErrorHandling-MissingFile
         title: The tool shall report an error when the package configuration file is not found.
@@ -177,6 +178,43 @@ sections:
           - NuGetInstaller-NuGet-MalformedXml
         tests:
           - NuGetInstaller_InstallPackages_MalformedConfigFile_ReportsErrorAndReturnsNonZeroExitCode
+
+      - id: NuGetInstaller-System-ErrorReporting
+        title: >-
+          The tool shall report an expected failure, such as an invalid argument, a malformed
+          package configuration file, or a file that cannot be written, as an `Error:` message with
+          exit code 1 instead of crashing.
+        tags:
+          - system
+        justification: |
+          A one-line message that names the problem lets users correct their input, and exit
+          code 1 lets CI/CD pipelines detect the failure. A stack trace or a runtime crash code
+          hides the cause and looks like a defect in the tool.
+        children:
+          - NuGetInstaller-Program-ExpectedErrors
+        tests:
+          - NuGetInstaller_LogFlag_FollowedByOption_ReportsMissingValue
+          - NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError
+          - NuGetInstaller_InstallPackages_MalformedConfigFile_ReportsErrorAndReturnsNonZeroExitCode
+
+      - id: NuGetInstaller-System-OutputFolder
+        title: >-
+          The tool shall create the missing folder of a log or results file before writing it, and
+          report an error with exit code 1 when the folder cannot be created.
+        tags:
+          - system
+        justification: |
+          Users and CI pipelines commonly direct output into a folder that a later step collects,
+          such as `artifacts/logs/`. Creating the folder is the conventional behavior of
+          command-line tools; failing with an unhandled exception would lose the run's evidence.
+        children:
+          - NuGetInstaller-Utilities-OutputFolder
+          - NuGetInstaller-Context-LogFolder
+          - NuGetInstaller-Validation-ResultsFolder
+        tests:
+          - NuGetInstaller_OutputFiles_MissingFolder_CreatesFolders
+          - NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError
+          - NuGetInstaller_ResultsFlag_FolderCannotBeCreated_ReportsError
 
       - id: NuGetInstaller-System-OutputDirectory
         title: >-

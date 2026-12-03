@@ -77,4 +77,4 @@ in [[#trx]],
 and `.xml` writes JUnit XML, as in [[#junit]];
 CI test-report tasks read both. Any other extension is an error after
 the tests ran, as in [[#bad-extension]].
-The folder of the file must exist.
+A missing folder of the file is created.

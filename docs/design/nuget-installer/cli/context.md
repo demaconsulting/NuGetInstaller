@@ -35,11 +35,18 @@ properties. It also owns the two output channels — console and log file — th
 ##### Create(string[] args)
 
 Factory method. Parses the argument list using an internal implementation and opens the log
-file if `--log` was supplied.
+file if `--log` was supplied. Opening the log file first calls `PathHelpers.CreateParentDirectory`,
+so a log file in a folder that does not exist yet can be written.
+
+Argument errors are thrown without a parameter name, so the message is exactly
+"Unsupported argument '{arg}'" or "{option} requires {description}", with no
+`(Parameter 'args')` suffix. A token that starts with `-`, which includes every option of the tool,
+is treated as a missing value, so `--log --silent` is an error rather than a log file named `--silent`.
 
 **Throws:** `ArgumentNullException` — when `args` is `null`.
 `ArgumentException` — when an unknown argument or missing value is encountered.
-`InvalidOperationException` — when the log file specified by `--log` cannot be created or opened.
+`InvalidOperationException` — when the folder of the log file cannot be created or the log file
+specified by `--log` cannot be opened.
 
 ##### WriteLine(string message)
 
@@ -56,5 +63,5 @@ Disposes `_logWriter` and sets it to `null`.
 
 #### Interactions
 
-`Context` has no dependencies on other tool units. It uses only .NET base class library types
-(`Console`, `StreamWriter`).
+`Context` calls `PathHelpers.CreateParentDirectory` to create the folder of the log file. Otherwise it
+uses only .NET base class library types (`Console`, `StreamWriter`).

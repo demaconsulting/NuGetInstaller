@@ -31,20 +31,30 @@ This document covers verification of the following software units:
 - **Utilities** subsystem:
   - **PathHelpers** unit — safe path combination utilities (`Utilities/PathHelpers.cs`)
 
-The following twelve OTS items are also verified:
+The following runtime OTS items, which ship with the tool, are also verified:
+
+- **HelpCards** — built-in help library
+- **NuGet.Caching** — NuGet global package cache library
+- **TestResults** — test-result model and TRX/JUnit serialization library
+
+The following OTS tools, which build, test, and document the tool but never ship, are also verified:
 
 - **BuildMark** — build-notes documentation generator
+- **CanvasNet** — diagram and image rendering tool
 - **FileAssert** — document assertion tool
-- **HelpCards** — built-in help library
-- **xUnit** — unit testing framework
+- **LintMark** — Markdown lint and auto-fix tool
 - **Pandoc** — Markdown to HTML converter
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review tracking tool
 - **SarifMark** — SARIF report processor
 - **SonarMark** — SonarCloud quality reporter
+- **SonarScanner** — SonarCloud static analysis scanner
 - **SysML2Tools** — architecture model validation and diagram rendering tool
+- **TextLint** — spell-checking tool
 - **VersionMark** — version tracking tool
 - **WeasyPrint** — HTML to PDF converter
+- **xUnit** — unit testing framework
+- **YamlLint** — YAML lint and auto-fix tool
 
 The following topics are out of scope:
 
@@ -65,12 +75,12 @@ In-house software items have parallel artifacts organized as follows:
 - **Source**: `src/DemaConsulting.NuGetInstaller/{Subsystem}/{Item}.cs`
 - **Tests**: `test/DemaConsulting.NuGetInstaller.Tests/{Subsystem}/{Item}Tests.cs`
 
-OTS software items have integration and usage design documented under `docs/design/ots/`.
-Their artifacts are:
+OTS software items have integration and usage design documented under `docs/design/ots/`, with
+OTS tools in its `tools/` folder. Their artifacts are:
 
-- **Requirements**: `docs/reqstream/ots/{ots-name}.yaml`
-- **Design**: `docs/design/ots/{ots-name}.md`
-- **Verification**: `docs/verification/ots/{ots-name}.md`
+- **Requirements**: `docs/reqstream/ots/{ots-name}.yaml`, `docs/reqstream/ots/tools/{tool-name}.yaml`
+- **Design**: `docs/design/ots/{ots-name}.md`, `docs/design/ots/tools/{tool-name}.md`
+- **Verification**: `docs/verification/ots/{ots-name}.md`, `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets for all items are defined in `.reviewmark.yaml` at the repository root.
 

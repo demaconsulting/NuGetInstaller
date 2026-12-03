@@ -3,7 +3,7 @@
 #
 # These requirements represent repository-level and process outcomes (test
 # infrastructure, build integrity, static analysis, peer review, documentation
-# generation, and requirements traceability) that are not part of the NuGet
+# generation, requirements traceability, and linting) that are not part of the NuGet
 # Installer's externally observable behavior, but are required for the
 # repository to be considered releasable. They exist so the OTS (off-the-shelf)
 # process tooling requirements have a root to trace to, instead of being
@@ -61,6 +61,7 @@ sections:
         children:
           - NuGetInstaller-OTS-SarifMark
           - NuGetInstaller-OTS-SonarMark
+          - NuGetInstaller-OTS-SonarScanner-Analysis
         tests:
           - SarifMark_SarifReading
           - SarifMark_MarkdownReportGeneration
@@ -97,6 +98,8 @@ sections:
           - NuGetInstaller-OTS-Pandoc
           - NuGetInstaller-OTS-WeasyPrint
           - NuGetInstaller-OTS-FileAssert
+          - NuGetInstaller-OTS-CanvasNet-PandocFilter
+          - NuGetInstaller-OTS-CanvasNet-Render
         tests:
           - Pandoc_BuildNotesHtml
           - Pandoc_DesignHtml
@@ -110,14 +113,35 @@ sections:
           - quality
         justification: |
           Requirements and architecture traceability outcomes (ReqStream requirements
-          enforcement and SysML2Tools model linting/rendering) are produced by ReqStream and
+          enforcement and SysML2Tools model rendering) are produced by ReqStream and
           SysML2Tools and consumed by maintainers verifying compliance, not by tool callers.
           This requirement roots those OTS requirements so they are not orphaned.
         children:
           - NuGetInstaller-OTS-ReqStream
-          - NuGetInstaller-OTS-SysML2Tools-Lint
           - NuGetInstaller-OTS-SysML2Tools-Render
         tests:
           - ReqStream_EnforcementMode
-          - SysML2Tools_LintSelfTest
           - SysML2Tools_RenderSvgSelfTest
+
+      - id: NuGetInstaller-Quality-Linting
+        title: The repository shall lint its YAML, Markdown, spelling, and architecture model on every CI run.
+        tags:
+          - quality
+        justification: |
+          Lint outcomes (well-formed YAML, consistent Markdown, correct spelling, and a resolvable
+          architecture model) keep the configuration and the compliance documents trustworthy for
+          maintainers and reviewers, not for tool callers. CI only lints and fails on any finding;
+          repairing fixable problems is a local fix.ps1 step. This requirement roots the OTS
+          requirements of the lint and auto-fix tools so they are not orphaned.
+        children:
+          - NuGetInstaller-OTS-YamlLint-Lint
+          - NuGetInstaller-OTS-YamlLint-Fix
+          - NuGetInstaller-OTS-LintMark-Lint
+          - NuGetInstaller-OTS-LintMark-Fix
+          - NuGetInstaller-OTS-TextLint-SpellCheck
+          - NuGetInstaller-OTS-SysML2Tools-Lint
+        tests:
+          - YamlLintTool_LintDetectsProblems
+          - LintMark_ViolationsReported
+          - TextLintTool_CheckMisspelling
+          - SysML2Tools_LintSelfTest

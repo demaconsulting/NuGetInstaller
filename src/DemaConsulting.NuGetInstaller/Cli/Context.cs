@@ -18,6 +18,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
+using DemaConsulting.NuGetInstaller.Utilities;
+
 namespace DemaConsulting.NuGetInstaller.Cli;
 
 /// <summary>
@@ -139,10 +141,19 @@ internal sealed class Context : IDisposable
     ///     Opens the log file for writing
     /// </summary>
     /// <param name="logFile">Log file path</param>
+    /// <remarks>
+    ///     The folder of the log file is created when it does not exist.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">
+    ///     Thrown when the folder cannot be created or the file cannot be opened.
+    /// </exception>
     private void OpenLogFile(string logFile)
     {
         try
         {
+            // Create the folder of the log file when it does not exist
+            PathHelpers.CreateParentDirectory(logFile);
+
             // Open with AutoFlush enabled so log entries are immediately written to disk
             // even if the application terminates unexpectedly before Dispose is called
             _logWriter = new StreamWriter(logFile, append: false) { AutoFlush = true };
@@ -289,7 +300,8 @@ internal sealed class Context : IDisposable
                         return index;
                     }
 
-                    throw new ArgumentException($"Unsupported argument '{arg}'", nameof(args));
+                    // No parameter name: Program prints the message, which must not end in "(Parameter 'args')"
+                    throw new ArgumentException($"Unsupported argument '{arg}'");
             }
         }
 
@@ -301,6 +313,9 @@ internal sealed class Context : IDisposable
         /// <param name="index">Current index</param>
         /// <param name="description">Description of what's required</param>
         /// <returns>Argument value</returns>
+        /// <exception cref="ArgumentException">
+        ///     Thrown when the value is missing or looks like an option (including every option of the tool).
+        /// </exception>
         private static string GetRequiredStringArgument(string arg, string[] args, int index, string description)
         {
             // The value is missing if there are no more arguments, or the next token
@@ -308,7 +323,7 @@ internal sealed class Context : IDisposable
             // the log file value).
             if (index >= args.Length || args[index].StartsWith('-'))
             {
-                throw new ArgumentException($"{arg} requires {description}", nameof(args));
+                throw new ArgumentException($"{arg} requires {description}");
             }
 
             return args[index];
@@ -329,7 +344,7 @@ internal sealed class Context : IDisposable
             var value = GetRequiredStringArgument(arg, args, index, description);
             if (!int.TryParse(value, out var result) || result < min || result > max)
             {
-                throw new ArgumentException($"{arg} requires an integer between {min} and {max} for {description}", nameof(args));
+                throw new ArgumentException($"{arg} requires an integer between {min} and {max} for {description}");
             }
 
             return result;

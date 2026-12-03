@@ -44,6 +44,11 @@ Test methods:
 - `UtilitiesSubsystem_SafePathCombine_NullBasePath_ThrowsArgumentNullException`
 - `UtilitiesSubsystem_SafePathCombine_NullRelativePath_ThrowsArgumentNullException`
 
+#### Output Folder Scenario
+
+Test method `UtilitiesSubsystem_OutputFileWorkflow_MissingFolder_CreatesFolderForFile` builds a safe output
+path below a folder that does not exist, creates its folder with `CreateParentDirectory`, and writes the file.
+
 ### Coverage Summary
 
 - `NuGetInstaller-Utilities-SafePaths`:
@@ -54,3 +59,5 @@ Test methods:
 - `NuGetInstaller-Utilities-NullRejection`:
   - `UtilitiesSubsystem_SafePathCombine_NullBasePath_ThrowsArgumentNullException`
   - `UtilitiesSubsystem_SafePathCombine_NullRelativePath_ThrowsArgumentNullException`
+- `NuGetInstaller-Utilities-OutputFolder`:
+  - `UtilitiesSubsystem_OutputFileWorkflow_MissingFolder_CreatesFolderForFile`

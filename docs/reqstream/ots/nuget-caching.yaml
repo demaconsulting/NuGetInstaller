@@ -1,0 +1,28 @@
+---
+# NuGet.Caching OTS Software Requirements
+#
+# Requirements for the DemaConsulting.NuGet.Caching library, which resolves the packages of a
+# packages.config file into the NuGet global package cache for the PackageInstaller unit.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: NuGet.Caching Requirements
+        requirements:
+          - id: NuGetInstaller-OTS-NuGetCaching-Resolve
+            title: >-
+              NuGet.Caching shall return the global package cache folder of a package version,
+              downloading the package when it is not yet cached from the feeds of the nuget.config
+              files that apply to a given directory.
+            justification: |
+              The PackageInstaller unit extracts each package from the .nupkg file that
+              DemaConsulting.NuGet.Caching places in the NuGet global package cache, so the
+              installer needs no NuGet client code of its own. Passing the directory of
+              packages.config lets a repository-local nuget.config supply private or local feeds,
+              the same way dotnet restore finds it.
+            tags: [ots]
+            tests:
+              - PackageInstaller_InstallAsync_DefaultNaming_ExtractsPackageToVersionedFolder
+              - NuGetInstaller_InstallPackages_ValidConfig_ExtractsPackageToOutputDirectory
+              - Program_Run_WithRepoLocalNugetConfigAboveNestedPackagesConfig_InstallsFromLocalSource
+              - Program_Run_WithoutRepoLocalNugetConfig_PackageNotFound_ThrowsInvalidOperationException

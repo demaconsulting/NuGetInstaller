@@ -1,0 +1,31 @@
+---
+# TestResults OTS Software Requirements
+#
+# Requirements for the DemaConsulting.TestResults library, which models the self-validation results
+# and writes them as TRX or JUnit XML for the Validation unit.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: TestResults Requirements
+        requirements:
+          - id: NuGetInstaller-OTS-TestResults-Trx
+            title: TestResults shall serialize a set of test results to TRX.
+            justification: |
+              The Validation unit records each self-validation test in the result model of
+              DemaConsulting.TestResults and writes it as TRX, which ReqStream reads as
+              qualification evidence for the tool.
+            tags: [ots]
+            tests:
+              - Validation_Run_WithTrxResultsFile_WritesTrxFile
+              - NuGetInstaller_ValidateWithResults_TrxExtension_GeneratesTrxFile
+
+          - id: NuGetInstaller-OTS-TestResults-JUnit
+            title: TestResults shall serialize a set of test results to JUnit XML.
+            justification: |
+              CI systems that do not read TRX read JUnit XML. The Validation unit writes the same
+              result model as JUnit XML when the results file has an .xml extension.
+            tags: [ots]
+            tests:
+              - Validation_Run_WithXmlResultsFile_WritesXmlFile
+              - NuGetInstaller_ValidateWithResults_XmlExtension_GeneratesJUnitFile

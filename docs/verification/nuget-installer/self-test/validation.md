@@ -82,11 +82,28 @@ Test method:
 - `Validation_Run_WithSilentContext_PrintsInstallPackageTestResult` — asserts the install
   package test result appears in the captured summary output
 
+##### Information Table Scenario
+
+Test method `Validation_Run_InformationTable_AllRowsHaveSameWidth` runs validation into a log file and
+asserts that the header, the separator, and all five rows of the information table have the same width.
+
+##### Results Folder Scenario
+
+Tests verify that the results file is written into a folder that does not exist yet, and that a
+results folder blocked by an existing file is reported as `Error: Failed to write results file:` with
+exit code 1.
+
+Test methods:
+
+- `Validation_Run_WithResultsFileInMissingFolder_WritesFile`
+- `Validation_Run_WithResultsFolderBlockedByFile_ReportsError`
+
 #### Coverage Summary
 
 - `NuGetInstaller-Validation-Run`:
   - `Validation_Run_WithSilentContext_PrintsSummary`
   - `Validation_Run_WithSilentContext_ExitCodeIsZero`
+  - `Validation_Run_InformationTable_AllRowsHaveSameWidth`
 - `NuGetInstaller-Validation-VersionTest`:
   - `Validation_Run_WithSilentContext_PrintsSummary`
 - `NuGetInstaller-Validation-HelpTest`:
@@ -97,3 +114,6 @@ Test method:
   - `Validation_Run_WithXmlResultsFile_WritesXmlFile`
 - `NuGetInstaller-Validation-InstallPackage`:
   - `Validation_Run_WithSilentContext_PrintsInstallPackageTestResult`
+- `NuGetInstaller-Validation-ResultsFolder`:
+  - `Validation_Run_WithResultsFileInMissingFolder_WritesFile`
+  - `Validation_Run_WithResultsFolderBlockedByFile_ReportsError`

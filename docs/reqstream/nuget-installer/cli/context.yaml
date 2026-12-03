@@ -40,6 +40,8 @@ sections:
           mistakes and prevents silent misconfiguration.
         tests:
           - Context_Create_UnknownArgument_ThrowsArgumentException
+          - Context_Create_UnknownArgument_MessageHasNoParameterName
+          - Context_Create_LogFlag_FollowedByOption_ReportsMissingValueMessage
           - Context_Create_LogFlag_WithoutValue_ThrowsArgumentException
           - Context_Create_ResultsFlag_WithoutValue_ThrowsArgumentException
           - Context_Create_ResultAliasFlag_WithoutValue_ThrowsArgumentException
@@ -93,3 +95,15 @@ sections:
           programmatically via the process exit code.
         tests:
           - Context_WriteError_SetsErrorExitCode
+
+      - id: NuGetInstaller-Context-LogFolder
+        title: >-
+          The Context class shall create the missing folder of the log file, and throw an
+          InvalidOperationException when the folder cannot be created or the file cannot be opened.
+        justification: |
+          Users and CI pipelines direct the log into folders that a later step collects. Creating
+          the folder is the conventional behavior of command-line tools, and a log that cannot be
+          opened must surface as an error that Program reports with exit code 1.
+        tests:
+          - Context_Create_LogFlag_MissingFolder_CreatesLogFile
+          - Context_Create_LogFlag_FolderCannotBeCreated_ThrowsInvalidOperationException

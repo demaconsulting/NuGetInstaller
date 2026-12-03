@@ -2,43 +2,52 @@
 
 ## Overview
 
-The NuGet Installer uses twelve OTS (Off-The-Shelf) software items to provide build, test,
-documentation, quality-reporting, and built-in help functionality. OTS items are not developed in-house;
-their integration and usage design is documented at `docs/design/ots/{name}.md`. Verification
-evidence is collected from CI pipeline run results, self-validation output, and integration
-test execution rather than from unit tests of internal implementation.
+The NuGet Installer uses OTS (Off-The-Shelf) software items for its built-in help, package caching,
+and self-validation results (runtime OTS items), and for its build, test, documentation, and
+quality-reporting pipeline (OTS tools). OTS items are not developed in-house; their integration and
+usage design is documented under `docs/design/ots/`.
 
 ## Verification Approach
 
-Each OTS item is verified using one or more of the following evidence types:
+Each OTS item is verified according to its category:
 
-- **Self-validation**: The OTS tool is invoked with a `--validate` flag (where supported) on
-  the target platform. A zero exit code and expected console output confirm the tool is
-  operational.
-- **CI pipeline step evidence**: The OTS tool runs as a named step in the GitHub Actions
-  pipeline. A successful pipeline run is proof the tool executed without error.
-- **Integration test evidence**: The OTS tool is exercised indirectly by test methods that
-  depend on its correct operation. Passing tests confirm the tool delivered the expected results.
+- **Runtime OTS items** ship with the tool and are verified by its unit and integration tests,
+  which use the real packages.
+- **OTS tools** never ship and are verified by the evidence they produce in CI: their own
+  self-validation results (`--validate --results`, where the tool supports it), FileAssert
+  assertions on what they produce, or, for a test framework such as xUnit, the test run itself.
 
-Requirements for each OTS item are defined in the corresponding `docs/reqstream/ots/{name}.yaml`
-file. Test evidence is recorded in the ReqStream requirements traceability matrix.
+Requirements for each OTS item are defined in `docs/reqstream/ots/{ots-name}.yaml` (runtime OTS) or
+`docs/reqstream/ots/tools/{tool-name}.yaml` (OTS tools). Test evidence is recorded in the ReqStream
+requirements traceability matrix.
 
-## OTS Item Summary
-
-The following table lists all OTS items and their primary evidence type. Full verification
-details for each item are provided in the individual OTS item verification documents under `docs/verification/ots/`.
+## Runtime OTS Items
 
 | OTS Item | Primary Evidence Type |
 | --- | --- |
-| BuildMark | CI pipeline step evidence |
+| HelpCards | Unit and integration tests of the tool |
+| NuGet.Caching | Unit and integration tests of the tool |
+| TestResults | Unit and integration tests of the tool |
+
+## OTS Tools
+
+The verification evidence of the OTS tools is in `ots/tools/`:
+
+| OTS Tool | Primary Evidence Type |
+| --- | --- |
+| BuildMark | Self-validation |
+| CanvasNet | Self-validation |
 | FileAssert | Self-validation |
-| HelpCards | Integration test evidence |
-| xUnit | Integration test evidence |
-| Pandoc | CI pipeline step evidence combined with FileAssert document validation |
-| ReqStream | CI pipeline step evidence |
-| ReviewMark | CI pipeline step evidence |
-| SarifMark | CI pipeline step evidence |
-| SonarMark | CI pipeline step evidence |
-| SysML2Tools | Self-validation combined with CI pipeline lint and render evidence |
-| VersionMark | CI pipeline step evidence |
-| WeasyPrint | CI pipeline step evidence combined with FileAssert document validation |
+| LintMark | Self-validation |
+| Pandoc | FileAssert document validation |
+| ReqStream | Self-validation |
+| ReviewMark | Self-validation |
+| SarifMark | Self-validation |
+| SonarMark | Self-validation |
+| SonarScanner | FileAssert check of the submitted analysis task |
+| SysML2Tools | Self-validation and FileAssert diagram validation |
+| TextLint | Self-validation |
+| VersionMark | Self-validation |
+| WeasyPrint | FileAssert document validation |
+| xUnit | Test run of the tool |
+| YamlLint | Self-validation |

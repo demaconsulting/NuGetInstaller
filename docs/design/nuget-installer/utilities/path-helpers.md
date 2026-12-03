@@ -4,8 +4,9 @@
 
 #### Overview
 
-`PathHelpers` is a static utility class that provides a safe path-combination method. It
-protects callers against path-traversal attacks by verifying the resolved combined path stays
+`PathHelpers` is a static utility class for file paths. It creates the missing folder of an output
+file before the file is written, and its safe path-combination method protects callers against
+path-traversal attacks by verifying the resolved combined path stays
 within the base directory. Note that `Path.GetFullPath` normalizes `.`/`..` segments but does
 not resolve symlinks or reparse points, so this check guards against string-level traversal
 only.
@@ -41,6 +42,19 @@ the base directory.
 5. When a traversal is detected, throw `ArgumentException` identifying `relativePath` as
    the problematic parameter.
 
+##### CreateParentDirectory Method
+
+```csharp
+internal static void CreateParentDirectory(string filePath)
+```
+
+Creates the folder that will hold an output file. `filePath` is absolute or relative to the current
+directory. Steps: (1) reject a null, empty, or blank path via `ArgumentException.ThrowIfNullOrWhiteSpace`;
+(2) resolve the path with `Path.GetFullPath` and take its folder with `Path.GetDirectoryName`, returning
+when there is none (a root path); (3) call `Directory.CreateDirectory`, which creates every missing folder
+and leaves an existing folder unchanged. The file itself is not created. Callers: `Context` (before
+opening the log file) and `Validation` (before writing the results file).
+
 #### Design Decisions
 
 - **`Path.GetRelativePath` for containment check**: Using `GetRelativePath` to verify
@@ -67,3 +81,8 @@ the base directory.
 | `ArgumentException` | A path component is invalid (from `Path.Combine` or `Path.GetFullPath`). |
 | `NotSupportedException` | A supplied path contains an unsupported format (propagated from `Path`). |
 | `PathTooLongException` | The combined or resolved path exceeds the system-defined maximum length. |
+
+`CreateParentDirectory` throws `ArgumentNullException` for a null path and `ArgumentException` for an
+empty, blank, or invalid path, and propagates `IOException` (for example, a file has the folder's name),
+`UnauthorizedAccessException`, and `NotSupportedException`. It does not report errors itself; callers turn
+these exceptions into an `Error:` message and exit code 1.

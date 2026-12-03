@@ -53,7 +53,7 @@ the current folder. When several paths are given, the last one is used.
 | `-v`, `--version` | Print only the version. |
 | `-?`, `-h`, `--help` | Print the short usage text. |
 | `--silent` | Hide console output. Errors still set exit code 1. |
-| `--log <file>` | Also write the output to a file. |
+| `--log <file>` | Also write the output to a file. A missing folder is created. |
 | `--validate` | Run the self-tests; see [[self-validation]]. |
 | `--results <file>` | Write the self-test results as `.trx` or `.xml`. |
 | `--depth <n>` | First heading level of the self-test report, 1 to 6. |
@@ -73,12 +73,13 @@ file only.
 or an option without its value, as in [[#missing-value]],
 prints `Error: ...` and exits 1. These errors are found before `--silent`
 and `--log` take effect, so they are always printed and never logged.
+Errors found later, such as a results file that cannot be written,
+follow `--silent` and `--log`, and also exit 1.
 
 **Exit codes.** 0 means success. 1 means an error: a wrong argument, a log
 file that cannot be opened, a missing or invalid packages.config, a
 package or version that no source has, or a failed self-test. 2 means a
-wrong use of `help`, such as an unknown topic. A malformed file can end
-with a stack trace and another exit code; see [[troubleshooting]].
+wrong use of `help`, such as an unknown topic; see [[troubleshooting]].
 
 **Help.** `help` is a command, not an option, and must be the first
 argument, in any letter case. `--silent` and `--log` do not apply to it,

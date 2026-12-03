@@ -1,64 +1,49 @@
-# OTS Integration Design
+# OTS Software Integration Design
 
-![OTS Items](OtsView.svg)
+This chapter provides the integration and usage design for all off-the-shelf (OTS) software items
+used by the NuGet Installer. The internal design of OTS items is out of scope; only how this project
+integrates and uses each item is documented.
 
-The NuGet Installer relies on twelve off-the-shelf (OTS) tools and libraries that support CI/CD
-automation, documentation generation, compliance checking, testing, and the built-in help of the
-tool. This chapter describes the overall OTS integration strategy and introduces each item's role.
+## Runtime OTS Items
 
-## Integration Strategy
-
-The OTS items used by this project fall into four functional groups:
-
-- **Build pipeline tools** — dotnet global tools installed via `.config/dotnet-tools.json` and
-  invoked by the GitHub Actions workflow. Each tool performs a distinct step such as capturing
-  build metadata, asserting document correctness, validating the architecture model, or publishing
-  compliance reports.
-- **Test framework** — the xUnit NuGet packages referenced by the test project and consumed
-  automatically by `dotnet test`.
-- **Document generation** — Pandoc converts Markdown to HTML and WeasyPrint converts HTML to
-  PDF; both are installed as dotnet global tools via `.config/dotnet-tools.json`.
-- **Runtime library** — the HelpCards NuGet package referenced by the tool project, which serves
-  the built-in `help` command from help cards embedded in the tool assembly. It is modeled in
-  the SysML2 OTS view shown above.
-
-All dotnet global tools are pinned to specific versions in `.config/dotnet-tools.json` and
-restored with `dotnet tool restore` at the beginning of each CI job. This ensures reproducible
-builds and provides an audit record of which tool version produced each release artifact.
-
-## OTS Item Summary
+Runtime OTS items are NuGet packages that are linked into the tool and ship with it. They are parts
+of the system in `docs/sysml2/model/ots.sysml`, and each unit that uses one declares a dependency on
+it:
 
 | OTS Item | Role |
 | :--- | :--- |
+| HelpCards | Serves the built-in `help` command and tests the help cards; used by `HelpCommand` |
+| NuGet.Caching | Resolves packages into the NuGet global package cache; used by `PackageInstaller` |
+| TestResults | Models the self-validation results and writes TRX or JUnit XML; used by `Validation` |
+
+Their design documents are *HelpCards OTS Design*, *NuGet.Caching OTS Design*, and
+*TestResults OTS Design*.
+
+## OTS Tools
+
+OTS tools build, test, and document the tool but never ship. They are parts of the `Toolchain` in
+`docs/sysml2/model/tools.sysml`, and their design documents are in `ots/tools/`:
+
+![OTS Tools](ToolchainView.svg)
+
+| OTS Tool | Role |
+| :--- | :--- |
 | BuildMark | Generates build-notes documentation from GitHub Actions metadata |
-| FileAssert | Asserts content of generated HTML and PDF documents in the build pipeline |
-| HelpCards | Serves the built-in `help` command and tests the help cards (runtime library) |
+| CanvasNet | Renders the diagrams of the documents through its Pandoc filter and draws the hero image |
+| FileAssert | Asserts content of generated HTML, PDF, and SVG files in the build pipeline |
+| LintMark | Lints and auto-fixes the Markdown files |
 | Pandoc | Converts Markdown source documents to HTML for each document collection |
 | ReqStream | Enforces requirements traceability against TRX test-result files |
 | ReviewMark | Generates review plan and review report from the review configuration |
 | SarifMark | Converts CodeQL SARIF results into a human-readable Markdown report |
 | SonarMark | Generates a SonarCloud quality and security metrics report |
+| SonarScanner | Submits the static analysis and coverage of the build to SonarCloud |
 | SysML2Tools | Validates the SysML2 architecture model and renders its views to SVG diagrams |
+| TextLint | Spell-checks the documentation, configuration, and source files |
 | VersionMark | Captures and publishes tool-version information for each CI job |
 | WeasyPrint | Converts HTML documents to PDF for release artifact archiving |
 | xUnit | Discovers, executes, and reports unit tests; produces TRX output |
-
-## Per-Item Design
-
-Detailed design for each OTS item is provided in the following sections of this document:
-
-- See *BuildMark OTS Design* for the build-notes generation tool.
-- See *FileAssert OTS Design* for the document assertion tool.
-- See *HelpCards OTS Design* for the built-in help library.
-- See *Pandoc OTS Design* for the Markdown-to-HTML conversion tool.
-- See *ReqStream OTS Design* for the requirements traceability enforcement tool.
-- See *ReviewMark OTS Design* for the review plan and report generation tool.
-- See *SarifMark OTS Design* for the CodeQL SARIF report tool.
-- See *SonarMark OTS Design* for the SonarCloud quality report tool.
-- See *SysML2Tools OTS Design* for the architecture model validation and diagram rendering tool.
-- See *VersionMark OTS Design* for the tool-version capture and publish tool.
-- See *WeasyPrint OTS Design* for the HTML-to-PDF conversion tool.
-- See *xUnit OTS Design* for the unit-testing framework.
+| YamlLint | Lints and auto-fixes the YAML files |
 
 ## Selection Criteria
 
@@ -78,32 +63,27 @@ OTS items are selected for use in this project against the following criteria:
 
 ## Version Management Policy
 
-All dotnet global tools are pinned to specific versions in `.config/dotnet-tools.json` and
-restored with `dotnet tool restore` at the start of each CI job. This ensures reproducible builds
-and provides an audit record of which tool version produced each release artifact.
+All dotnet tools are pinned to specific versions in `.config/dotnet-tools.json` and restored with
+`dotnet tool restore` at the start of each CI job. This ensures reproducible builds and provides an
+audit record of which tool version produced each release artifact.
 
-OTS items that are NuGet package dependencies are managed via the project file (`*.csproj`).
-Version changes are reviewed in pull requests and must be accompanied by a passing build and full
-test suite before merging.
+OTS items that are NuGet package dependencies (the runtime OTS items and xUnit) are managed via the
+project files (`*.csproj`). Version changes are reviewed in pull requests and must be accompanied by
+a passing build and full test suite before merging.
 
 Version numbers are not recorded in design documentation — they are managed in SBOMs and the tool
 manifest outside of the design artifact set.
 
 ## General Integration Approach
 
-OTS items in this project fall into two integration categories:
-
-- **dotnet global tools** (BuildMark, FileAssert, Pandoc, ReqStream, ReviewMark, SarifMark,
-  SonarMark, SysML2Tools, VersionMark, WeasyPrint) — installed globally in the CI environment
-  via `dotnet tool restore` from `.config/dotnet-tools.json` and invoked as command-line
-  executables within GitHub Actions workflow steps. No wrapper code is written; tools are invoked
-  directly with documented command-line flags. A non-zero exit code from any tool step causes the
-  CI job to fail immediately, consistent with the GitHub Actions default `fail-fast` behavior.
-- **NuGet packages** (xUnit) — referenced in the test project file and consumed through standard
-  .NET package restore. No explicit initialization or configuration code is required beyond the
-  test-project target framework declaration.
-- **Runtime NuGet package** (HelpCards) — referenced in the tool project file, shipped with the
-  tool, and used only by the HelpCommand unit; see *HelpCards OTS Design*.
+- **Runtime NuGet packages** (HelpCards, NuGet.Caching, TestResults) — referenced in the tool project
+  file, shipped with the tool, and each used by one unit; see their OTS design documents.
+- **dotnet tools** (all OTS tools except xUnit) — restored from `.config/dotnet-tools.json` and
+  invoked as command-line executables by `lint.ps1`, `fix.ps1`, and the GitHub Actions workflow. No
+  wrapper code is written; tools are invoked directly with documented command-line options. A
+  non-zero exit code from any tool step fails the CI job.
+- **Test framework** (xUnit) — referenced in the test project file and consumed through standard
+  .NET package restore by `dotnet test`.
 
 Error handling across all tool invocations relies on exit-code contracts documented in each
 tool's own user guide. No custom error-recovery logic is applied.
@@ -113,17 +93,13 @@ tool's own user guide. No custom error-recovery logic is applied.
 OTS items are qualified for use in this project through a combination of the following
 approaches:
 
-- **Vendor self-validation**: all OTS tools publish their own test suites and release notes.
-  Vendor evidence is reviewed before a major version upgrade is accepted into this project.
-- **Pipeline integration tests**: for OTS tools whose outputs are consumed by downstream steps
-  (e.g., Pandoc HTML output validated by FileAssert assertions, ReqStream traceability checked
-  against TRX results), the CI pipeline acts as an integration harness — a tool that produces
-  incorrect output will cause a downstream step to fail.
-- **Help tests** (HelpCards): the help tests of the tool validate the shipped help cards and run
-  every command example against the built tool, so a HelpCards defect that affects the tool fails
-  the build.
+- **Tool self-validation**: OTS tools that support `--validate` run their built-in test suite in the
+  CI job that uses them and write the results (`--validate --results`) as evidence for ReqStream.
+- **Pipeline assertions**: FileAssert asserts the outputs of the tools without self-validation of
+  their own (the SonarScanner analysis task) and the documents and diagrams the tools produce.
+- **Runtime OTS tests**: the tests of the tool use the real runtime packages, so a defect in one of
+  them that affects the tool fails the build.
 - **Local unit tests** (xUnit): the xUnit framework is implicitly qualified by the passing of all
-  unit and integration tests in each CI run. A test framework that cannot discover, execute, or
-  report tests correctly would cause the CI pipeline to fail before any artifacts are published.
+  unit and integration tests in each CI run.
 - **Release-note review**: before accepting any OTS version upgrade, the team reviews the vendor
   release notes for breaking changes, deprecations, and security advisories.

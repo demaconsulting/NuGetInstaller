@@ -38,7 +38,7 @@ compliance evidence is generated automatically on every CI run.
 
 - **Requirements Traceability**: Every requirement is linked to passing tests, and a trace matrix is
   auto-generated on each release
-- **Linting Enforcement**: LintMark, TextLint, and yamllint are enforced before any build proceeds
+- **Linting Enforcement**: LintMark, TextLint, and YamlLint (.NET tools) are enforced before any build proceeds
 - **Automated Audit Documentation**: Each release ships with generated requirements, justifications,
   trace matrix, and quality reports
 - **CodeQL and SonarCloud**: Security and quality analysis runs on every build
@@ -215,12 +215,17 @@ returns exit code 1 (see *Exit Codes*):
 
 ```bash
 nuget-installer --unknown-flag
-# Error: Unsupported argument '--unknown-flag' (Parameter 'args')
+# Error: Unsupported argument '--unknown-flag'
 # Exit code: 1
 ```
 
-Argument errors are found before `--silent` and `--log` take effect, so they are always
-printed and never logged.
+Argument errors, and a log file that cannot be opened, are found before `--silent` and `--log`
+take effect, so they are always printed and never logged. Errors that the tool reports while it
+runs, such as a missing packages.config or a results file that cannot be written, follow
+`--silent` and `--log`. Argument and runtime errors exit with code 1; the `help` command is the
+exception and exits with code 2 for an unknown topic or a wrong help argument (see *Exit Codes*).
+
+The folders of the `--log` and `--results` files are created when they do not exist.
 
 ## Logging
 
