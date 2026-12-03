@@ -19,7 +19,7 @@ already used for all other document collections.
 ### Features Used
 
 - Markdown build-notes generation via
-  `dotnet buildmark --build-version <version> --report <markdown-file> --report-depth <depth>`,
+  `dotnet buildmark --build-version <version> --report <markdown-file> --depth <depth>`,
   which queries the GitHub API and writes a Markdown build-notes document.
 - Automatic GitHub token resolution: BuildMark resolves a token from the `GH_TOKEN` environment
   variable first, falling back to `GITHUB_TOKEN`, and finally to `gh auth token` if neither is
@@ -30,7 +30,7 @@ already used for all other document collections.
 BuildMark is installed as a .NET local tool defined in `.config/dotnet-tools.json` under the
 package name `demaconsulting.buildmark` and restored with `dotnet tool restore`. The tool is
 invoked in the CI pipeline's build-docs job with the `GH_TOKEN` environment variable set from
-`secrets.GITHUB_TOKEN`, and with the `--build-version`, `--report`, and `--report-depth`
+`secrets.GITHUB_TOKEN`, and with the `--build-version`, `--report`, and `--depth`
 command-line arguments controlling the report content and location; no additional configuration
 files are used. The generated file is placed in `docs/build_notes/generated/build_notes.md`,
 which Pandoc incorporates into the Build Notes HTML document.
