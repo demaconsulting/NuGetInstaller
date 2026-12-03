@@ -99,6 +99,21 @@ Test methods:
 - `Program_Run_NoArguments_DisplaysBanner` — asserts the banner is shown when no arguments are
   provided
 
+#### Expected Error Scenario
+
+Tests verify that a failure caused by arguments, files, input data, or package feeds is printed as a
+single `Error:` line with exit code 1, and that a programming fault stays on the unexpected-error path.
+
+Test methods:
+
+- `Program_Main_WithInvalidArgs_ReportsErrorWithoutParameterName` — asserts an unknown argument is
+  printed as exactly `Error: Unsupported argument '...'`, with no `(Parameter 'args')` suffix
+- `Program_Main_WithBlockedLogFolder_ReportsErrorAndReturnsOne` — asserts a log folder blocked by an
+  existing file is reported as one `Error: Failed to open log file` line with exit code 1
+- `Program_IsExpectedError_ExpectedFailure_ReturnsTrue` — asserts every expected failure type, including
+  `XmlException` and `HttpRequestException`, is classed as expected
+- `Program_IsExpectedError_UnexpectedFailure_ReturnsFalse` — asserts a `NullReferenceException` is not
+
 ### Coverage Summary
 
 - `NuGetInstaller-Program-Version`:
@@ -121,3 +136,8 @@ Test methods:
   - `Program_Run_WithValidPackagesConfig_InstallsPackages`
   - `Program_Run_WithNoFlags_InstallsPackagesFromDefaultConfigInCurrentDirectory`
   - `Program_Run_NoArguments_DisplaysBanner`
+- `NuGetInstaller-Program-ExpectedErrors`:
+  - `Program_Main_WithInvalidArgs_ReportsErrorWithoutParameterName`
+  - `Program_Main_WithBlockedLogFolder_ReportsErrorAndReturnsOne`
+  - `Program_IsExpectedError_ExpectedFailure_ReturnsTrue`
+  - `Program_IsExpectedError_UnexpectedFailure_ReturnsFalse`

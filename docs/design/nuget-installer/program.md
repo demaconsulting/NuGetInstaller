@@ -28,12 +28,22 @@ Entry point, `internal` so that the unit tests can call it. First calls
 `HelpCommand.Default.TryRun(args, out exitCode)`: the `help` command is not an option, so
 `Context.Create` would take it for the packages.config path; when the help command answers,
 `Main` returns its exit code as is. Otherwise creates a `Context`, calls `Run`, and returns
-`context.ExitCode`. Catches `ArgumentException` and `InvalidOperationException` — writes the
-message to stderr and returns exit code 1. Catches unexpected exceptions — writes the message
-to stderr and re-throws to generate event logs.
+`context.ExitCode`. Catches any exception for which `IsExpectedError` returns true — writes
+`Error: {message}` to stderr and returns exit code 1. Catches any other exception — writes
+`Unexpected error: {message}` to stderr and re-throws to generate event logs.
 
 **Returns:** `int` — 0 for success, non-zero for failure; for the `help` command, the exit code
 of `HelpCommand` (see *Help Command* in the system design).
+
+#### IsExpectedError(Exception ex)
+
+Classifies an exception that reached `Main`. Returns true for `ArgumentException`,
+`InvalidOperationException`, `IOException` (and its subclasses, such as `FileNotFoundException`),
+`UnauthorizedAccessException`, `FormatException`, `InvalidDataException`, the `XmlException` of a
+malformed packages.config, and the `HttpRequestException` of an unreachable package feed; false
+otherwise. It has no side effects. These failures are caused by what the user supplied (arguments,
+files, data, or feeds), so they are reported as a plain error rather than as a defect; the list is
+the single place to extend when the tool meets a new kind of expected failure.
 
 #### PrintBanner(Context context)
 
@@ -78,15 +88,18 @@ Reads `AssemblyInformationalVersionAttribute` from the executing assembly, falli
 - **`packages.config` file not found**: Calls `context.WriteError`, which sets exit code to 1 and writes to stderr and
   the log file (if open); suppressed on stderr, but still recorded to the log file and exit code, when `--silent` is
   active — see the *Cli Subsystem Design*, `--silent` and error output.
-- **`ArgumentException` or `InvalidOperationException`**: Caught directly in `Main` via `Console.Error.WriteLine`;
-  always written to stderr regardless of `--silent` (this path runs outside `Context`, either before a `Context` exists
-  or independent of its output gating), and exits with code 1.
+- **Expected failures** (`IsExpectedError`: argument, operation, file-system, bad-data, XML, and HTTP exceptions):
+  Caught directly in `Main` via `Console.Error.WriteLine` as `Error: <message>`; always written to stderr regardless
+  of `--silent` (this path runs outside `Context`, either before a `Context` exists or independent of its output
+  gating), and exits with code 1.
 - **Unexpected exceptions**: Caught directly in `Main` via `Console.Error.WriteLine`; always written to stderr
   regardless of `--silent`; re-thrown to generate event logs.
 - **Unknown or malformed command-line argument**: `ArgumentException` caught in `Main`; `Error: <message>` always
   written to stderr, independent of `--silent`.
-- **Log file cannot be opened**: `InvalidOperationException` caught in `Main`; `Error: <message>` always written to
-  stderr, independent of `--silent`.
+- **Log file cannot be opened** (including a log folder that cannot be created): `InvalidOperationException` caught
+  in `Main`; `Error: <message>` always written to stderr, independent of `--silent`.
+- **Malformed packages.config**: the `XmlException` from `PackagesConfigReader` is an expected failure; `Error:
+  <message>` is written to stderr and the exit code is 1.
 
 `Main`'s own catch blocks write directly to `Console.Error` and are never suppressed by
 `--silent`; only errors reported through `Context.WriteError` (such as the missing

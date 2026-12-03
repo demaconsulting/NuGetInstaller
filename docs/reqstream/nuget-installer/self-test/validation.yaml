@@ -17,6 +17,7 @@ sections:
           exit code signals overall pass/fail to calling scripts.
         tests:
           - Validation_Run_WithSilentContext_PrintsSummary
+          - Validation_Run_InformationTable_AllRowsHaveSameWidth
           - Validation_Run_WithSilentContext_ExitCodeIsZero
 
       - id: NuGetInstaller-Validation-VersionTest
@@ -65,3 +66,15 @@ sections:
           resolve, cache, and extract NuGet packages in the deployment environment.
         tests:
           - Validation_Run_WithSilentContext_PrintsInstallPackageTestResult
+
+      - id: NuGetInstaller-Validation-ResultsFolder
+        title: >-
+          The Validation class shall create the missing folder of the results file, and report an
+          error with exit code 1 when the folder cannot be created or the file cannot be written.
+        justification: |
+          CI pipelines direct the self-validation results into folders that a later step collects.
+          Creating the folder avoids losing the evidence of a run, and a results file that cannot be
+          written must fail the run visibly.
+        tests:
+          - Validation_Run_WithResultsFileInMissingFolder_WritesFile
+          - Validation_Run_WithResultsFolderBlockedByFile_ReportsError

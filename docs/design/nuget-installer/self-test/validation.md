@@ -16,6 +16,7 @@ summary, and optionally writes a results file in TRX or JUnit XML format.
 #### Data Model
 
 `Validation` holds no instance state. All state is local to `Run` and the private test methods.
+Two constants size the information table: `MinimumNameWidth` (19) and `MinimumValueWidth` (50).
 
 #### Key Methods
 
@@ -31,6 +32,14 @@ Orchestrates the validation sequence:
 4. Prints three aggregate summary lines: `Total Tests: N`, `Passed: N`, `Failed: N`.
    Failed count is written via `WriteError` (red) when non-zero; otherwise via `WriteLine`.
 5. Calls `WriteResultsFile` if `context.ResultsFile` is set.
+
+##### PrintValidationHeader(Context context)
+
+Writes a heading at `context.HeadingDepth`, then a two-column Markdown table of the tool version,
+machine name, OS version, .NET runtime, and UTC time stamp. The rows are collected first; the name
+column is `MinimumNameWidth` (19) characters wide and the value column `MinimumValueWidth` (50), or as
+wide as the longest entry when one is longer. The header, the separator, and every row are padded to
+those two computed widths, so all lines of the table have the same width.
 
 ##### RunVersionTest / RunHelpTest
 
@@ -56,7 +65,11 @@ This test method exercises the package installation API directly:
 ##### WriteResultsFile(Context context, TestResults testResults)
 
 Writes `testResults` to `context.ResultsFile`. The format is determined by the file extension:
-`.trx` for TRX (MSTest), `.xml` for JUnit.
+`.trx` for TRX (MSTest), `.xml` for JUnit. Before writing, it calls `PathHelpers.CreateParentDirectory`
+so the folder of the results file is created when it does not exist. Folder-creation and file-write
+exceptions (`IOException`, `UnauthorizedAccessException`, `NotSupportedException`, and the
+`ArgumentException` of a malformed path) are caught by a broad `catch (Exception)` and reported via
+`context.WriteError` as `Error: Failed to write results file: {message}`, which sets exit code 1.
 
 #### Error Handling
 
@@ -71,7 +84,7 @@ execution continues with the next test.
 | --- | --- | --- |
 | `Context` | Uses | Output channel for header and summary lines. |
 | `Program` | Uses | `Program.Run` called to exercise the tool. |
-| `PathHelpers` | Uses | `SafePathCombine` for temp-dir file paths. |
+| `PathHelpers` | Uses | `SafePathCombine` for temp-dir file paths; `CreateParentDirectory` for the results folder. |
 | `PackagesConfigReader` | Uses | Reads packages.config in install test. |
 | `PackageInstaller` | Uses | Installs packages in install test. |
 | `DemaConsulting.TestResults` | Uses | Result model, TRX and JUnit serialization. |

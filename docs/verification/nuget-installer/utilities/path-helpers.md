@@ -10,8 +10,9 @@ platform-specific Windows absolute path (verified only on Windows).
 
 #### Test Environment
 
-Tests are pure unit tests with no file-system, network, or external service dependencies —
-`SafePathCombine` operates only on in-memory strings. The Windows-absolute-path test is
+The `SafePathCombine` tests are pure unit tests with no file-system, network, or external service
+dependencies — `SafePathCombine` operates only on in-memory strings. The `CreateParentDirectory` tests
+create and delete folders under the system temporary folder. The Windows-absolute-path test is
 conditionally executed only when running on Windows (via the `windows@` test trait), since
 the pattern it rejects is not a meaningful absolute-path form on other platforms.
 
@@ -59,6 +60,21 @@ Test methods:
 - `PathHelpers_SafePathCombine_NullBasePath_ThrowsArgumentNullException`
 - `PathHelpers_SafePathCombine_NullRelativePath_ThrowsArgumentNullException`
 
+##### Output Folder Scenario
+
+Tests verify that `CreateParentDirectory` creates every missing folder of an output file path without
+creating the file, leaves an existing folder unchanged, throws `IOException` when a file has the
+folder's name, and rejects null, empty, and blank paths. These tests use temporary folders on the
+file system.
+
+Test methods:
+
+- `PathHelpers_CreateParentDirectory_MissingFolder_CreatesFolder`
+- `PathHelpers_CreateParentDirectory_ExistingFolder_KeepsContents`
+- `PathHelpers_CreateParentDirectory_FolderIsFile_ThrowsIOException`
+- `PathHelpers_CreateParentDirectory_NullPath_ThrowsArgumentNullException`
+- `PathHelpers_CreateParentDirectory_EmptyPath_ThrowsArgumentException`
+
 #### Coverage Summary
 
 - `NuGetInstaller-PathHelpers-SafeCombine`:
@@ -74,3 +90,9 @@ Test methods:
 - `NuGetInstaller-PathHelpers-NullInputRejection`:
   - `PathHelpers_SafePathCombine_NullBasePath_ThrowsArgumentNullException`
   - `PathHelpers_SafePathCombine_NullRelativePath_ThrowsArgumentNullException`
+- `NuGetInstaller-PathHelpers-OutputFolder`:
+  - `PathHelpers_CreateParentDirectory_MissingFolder_CreatesFolder`
+  - `PathHelpers_CreateParentDirectory_ExistingFolder_KeepsContents`
+  - `PathHelpers_CreateParentDirectory_FolderIsFile_ThrowsIOException`
+  - `PathHelpers_CreateParentDirectory_NullPath_ThrowsArgumentNullException`
+  - `PathHelpers_CreateParentDirectory_EmptyPath_ThrowsArgumentException`

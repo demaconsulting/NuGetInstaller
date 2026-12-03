@@ -62,8 +62,14 @@ The system accepts command-line arguments following standard conventions:
 - **Exclude Version**: `-x`, `-ExcludeVersion` — Use `{Id}/` folder naming instead of `{Id}.{Version}/`
 - **Help Command**: `help [topic]` as the first argument — Built-in help topics (see *Help Command* below)
 
-Unknown or malformed arguments cause exit code 1 and an `Error:` message on stderr. Argument errors are found
-before `--silent` and `--log` take effect, so they are always printed and never logged.
+Unknown or malformed arguments cause exit code 1 and an `Error:` message on stderr.
+
+*Error reporting and `--silent`/`--log`*: argument errors, and a log file that cannot be opened, are found
+while the `Context` is being created, before `--silent` and `--log` take effect, so they are always printed to
+stderr and never logged. Every error found after that is reported through `Context.WriteError`: `--silent` hides
+it from the console, `--log` records it, and the exit code is 1 either way. An expected failure that escapes to
+`Program.Main` (an argument, operation, file-system, bad-data, XML, or HTTP exception) is printed to stderr as
+`Error: {message}` with exit code 1; any other exception is printed as `Unexpected error: {message}` and re-thrown.
 
 ### Help Command
 
@@ -84,8 +90,11 @@ The system interacts with the file system for:
 - **Package Configuration** — Reading packages.config XML files
 - **NuGet Package Cache** — Resolving and caching .nupkg files from NuGet feeds
 - **Package Extraction** — Extracting cached .nupkg contents to the output directory
-- **Log File Output** — Optional logging to user-specified file path
-- **Test Results Output** — Optional test results in TRX or JUnit XML format for CI/CD integration
+- **Log File Output** — Optional logging to user-specified file path; a missing folder is created
+- **Test Results Output** — Optional test results in TRX or JUnit XML format for CI/CD integration; a missing
+  folder is created
+- **Output Folders** — Every output file path passes through `PathHelpers.CreateParentDirectory` before the
+  file is written, so a missing folder is created the same way for every output
 - **Path Operations** — Safe path combination and validation through Utilities subsystem
 
 ### Standard I/O Interface
@@ -93,7 +102,9 @@ The system interacts with the file system for:
 The system uses standard console I/O streams:
 
 - **Standard Output** — Normal program output and information display
-- **Standard Error** — Error messages and exception information
+- **Standard Error** — Error messages and exception information; errors reported through the context are
+  suppressed by `--silent` (the exit code is still 1), argument errors are always written (see *Error
+  reporting* under Command-Line Interface)
 - **Color Output** — Red color coding for error messages when supported
 
 ## Dependencies

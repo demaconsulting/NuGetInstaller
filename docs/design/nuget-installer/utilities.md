@@ -10,7 +10,7 @@ It supplies reusable, independently testable helpers that are consumed by other 
 The `Utilities` subsystem contains general-purpose helpers that do not belong to any
 specific feature subsystem. Its primary responsibility is safe file-path manipulation,
 protecting callers from path-traversal vulnerabilities when constructing paths from
-external inputs.
+external inputs, and creating the missing folder of an output file before it is written.
 
 ### Units
 
@@ -18,7 +18,7 @@ The `Utilities` subsystem contains the following software unit:
 
 | Unit | File | Responsibility |
 | --- | --- | --- |
-| `PathHelpers` | `Utilities/PathHelpers.cs` | Safe path combination and traversal checks. |
+| `PathHelpers` | `Utilities/PathHelpers.cs` | Safe path combination, traversal checks, and output folders. |
 
 ### Interfaces
 
@@ -27,18 +27,22 @@ The `Utilities` subsystem exposes the following interface to the rest of the too
 | Interface | Direction | Description |
 | --- | --- | --- |
 | `PathHelpers.SafePathCombine` | Outbound | Combines paths, rejecting null inputs and traversal sequences. |
+| `PathHelpers.CreateParentDirectory` | Outbound | Creates the missing folders of an output file path. |
 
 ### Design
 
 `PathHelpers` implements safe path combination as a single stateless algorithm; there is no
 internal collaboration between multiple units to describe since the subsystem contains only
-one unit. The subsections below describe its external and internal dependencies, the error
+one unit. `PathHelpers.CreateParentDirectory` is the one place that prepares an output file path:
+every output file the tool writes (the `--log` file opened by `Context` and the `--results` file
+written by `Validation`) passes through it first, so a missing folder is created the same way
+everywhere. The subsections below describe its external and internal dependencies, the error
 conditions it detects, and the algorithm it uses to defeat path-traversal attempts.
 
 #### Interactions
 
 `PathHelpers` has no dependencies on other tool units or subsystems. It uses only .NET base
-class library types (`Path`, `ArgumentNullException`).
+class library types (`Path`, `Directory`, `ArgumentNullException`).
 
 #### Error Handling
 
@@ -51,6 +55,11 @@ class library types (`Path`, `ArgumentNullException`).
 | `ArgumentException` | The resolved relative path is rooted (e.g., cross-drive reference on Windows). |
 | `NotSupportedException` | A path component contains an unsupported character. |
 | `PathTooLongException` | The resulting path exceeds the system's maximum path length. |
+
+`CreateParentDirectory` throws `ArgumentNullException` for a null path and `ArgumentException` for an
+empty, blank, or invalid path, and propagates `IOException` (for example, a file has the folder's
+name), `UnauthorizedAccessException`, and `NotSupportedException` from the BCL. Callers report these
+as an `Error:` message with exit code 1.
 
 #### Algorithm
 

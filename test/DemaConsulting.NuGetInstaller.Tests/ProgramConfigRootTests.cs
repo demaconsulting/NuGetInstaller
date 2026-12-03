@@ -39,6 +39,7 @@ namespace DemaConsulting.NuGetInstaller.Tests;
 ///     <c>HiArc.LaunchCode.HardwareSim</c> layout where <c>nuget.config</c> lives several
 ///     directories above the project's <c>packages.config</c>.
 /// </remarks>
+[Collection("Sequential")]
 public class ProgramConfigRootTests
 {
     /// <summary>

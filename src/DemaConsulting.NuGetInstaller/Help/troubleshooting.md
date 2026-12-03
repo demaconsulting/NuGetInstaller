@@ -76,9 +76,12 @@ version; see [[packages-config]]. This message is printed even with
 **`Package element missing 'id' attribute`.** A `package` element has no
 `id` (or no `version`). Add it.
 
-**`Unexpected error:` and a stack trace.** The packages.config file is
-not valid XML, or a version is not in its normal form, such as `2.0` or
-`2.0.0.0` for `2.0.0`. Fix the file. In this case the exit code is not 1.
+**An XML message, such as `There is an unclosed literal string`.** The
+packages.config file is not valid XML. Fix the file.
+
+**`Could not find file` and a `.nupkg` path.** A version is not in its
+normal form, such as `2.0` or `2.0.0.0` for `2.0.0`. Write the version
+as the package source shows it.
 
 **`Skipping <id> <version> (already exists)`.** The package folder exists
 from an earlier run. With `-x` a changed version is not installed until
@@ -87,7 +90,8 @@ you delete the folder; see [[output-folders]].
 **`Unsupported argument`** or **`requires`.** An option is misspelled or
 has no value. Options are case-sensitive; see [[command-line]].
 
-**`Failed to open log file`.** The folder of the `--log` file must exist.
+**`Failed to open log file`.** The `--log` file, or its folder, cannot be
+created, for example because a file has the folder's name.
 
 **`NuGetInstaller_InstallPackage - FAILED`.** The self-tests could not
 download their test package; see [[self-validation]].

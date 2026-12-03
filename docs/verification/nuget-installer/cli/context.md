@@ -73,6 +73,11 @@ Test methods:
 - `Context_Create_DepthFlag_ExceedsMaxValue_ThrowsArgumentException`
 - `Context_Create_OutputDirectoryFlag_WithoutValue_ThrowsArgumentException`
 
+Two further tests check the exact message text: `Context_Create_UnknownArgument_MessageHasNoParameterName`
+asserts an argument error carries no `(Parameter 'args')` suffix, and
+`Context_Create_LogFlag_FollowedByOption_ReportsMissingValueMessage` asserts `--log --silent` reports
+`--log requires a filename argument` instead of taking `--silent` as the file name.
+
 ##### Console Output Scenarios
 
 Tests verify that `WriteLine` writes to the console when silent is false and suppresses
@@ -122,6 +127,16 @@ Test method:
 
 - `Context_WriteError_SetsErrorExitCode`
 
+##### Log Folder Scenarios
+
+Tests verify that `--log` creates a missing folder of the log file, and that a folder that cannot be
+created (a file stands where the folder must be) is reported as `InvalidOperationException`.
+
+Test methods:
+
+- `Context_Create_LogFlag_MissingFolder_CreatesLogFile`
+- `Context_Create_LogFlag_FolderCannotBeCreated_ThrowsInvalidOperationException`
+
 #### Coverage Summary
 
 - `NuGetInstaller-Context-ArgumentParsing`:
@@ -154,6 +169,8 @@ Test method:
   - `Context_Create_DepthFlag_ZeroValue_ThrowsArgumentException`
   - `Context_Create_DepthFlag_ExceedsMaxValue_ThrowsArgumentException`
   - `Context_Create_OutputDirectoryFlag_WithoutValue_ThrowsArgumentException`
+  - `Context_Create_UnknownArgument_MessageHasNoParameterName`
+  - `Context_Create_LogFlag_FollowedByOption_ReportsMissingValueMessage`
 - `NuGetInstaller-Context-ConsoleOutput`:
   - `Context_WriteLine_NotSilent_WritesToConsole`
   - `Context_WriteLine_Silent_DoesNotWriteToConsole`
@@ -169,3 +186,6 @@ Test method:
   - `Context_WriteError_SetsErrorExitCode`
 - `NuGetInstaller-Context-ExitCode`:
   - `Context_WriteError_SetsErrorExitCode`
+- `NuGetInstaller-Context-LogFolder`:
+  - `Context_Create_LogFlag_MissingFolder_CreatesLogFile`
+  - `Context_Create_LogFlag_FolderCannotBeCreated_ThrowsInvalidOperationException`

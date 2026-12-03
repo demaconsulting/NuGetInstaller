@@ -26,6 +26,7 @@ namespace DemaConsulting.NuGetInstaller.Tests.Cli;
 /// <summary>
 ///     Subsystem tests for the CLI subsystem covering Context and Program integration.
 /// </summary>
+[Collection("Sequential")]
 public class CliSubsystemTests
 {
     /// <summary>

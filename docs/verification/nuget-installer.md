@@ -189,11 +189,28 @@ Test method: `NuGetInstaller_InstallPackages_MissingConfigFile_ReportsErrorAndRe
 
 ### Malformed Configuration File Scenario
 
-Verifies that the tool reports an error and returns a non-zero exit code when the
-`packages.config` file contains malformed XML. The test writes an incomplete/invalid XML
-fixture, invokes the published tool against it, and asserts on the exit code and stderr content.
+Verifies that the tool reports an error and returns exit code 1 when the `packages.config`
+file contains malformed XML. The test writes an incomplete/invalid XML fixture, invokes the
+published tool against it, and asserts that the output has an `Error:` line and no
+`Unexpected error` (the `XmlException` is an expected failure).
 
 Test method: `NuGetInstaller_InstallPackages_MalformedConfigFile_ReportsErrorAndReturnsNonZeroExitCode`
+
+### Expected Error Reporting Scenario
+
+Verifies that expected failures are reported as an `Error:` message with exit code 1 instead of a
+crash. `NuGetInstaller_LogFlag_FollowedByOption_ReportsMissingValue` runs `--log --silent` in an empty
+folder and asserts the plain missing-value message and that no file was created;
+`NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError` asserts a log folder blocked by a file is one
+`Error:` line; and the malformed configuration file scenario above covers a data failure.
+
+### Output Folder Scenario
+
+Verifies that `--log` and `--results` write into folders that do not exist yet
+(`NuGetInstaller_OutputFiles_MissingFolder_CreatesFolders`), and that a folder that cannot be created is
+reported as an error with exit code 1 (`NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError`,
+`NuGetInstaller_ResultsFlag_FolderCannotBeCreated_ReportsError`). The failure tests use a path whose
+parent is an existing file.
 
 ## Platform Test Scenarios
 
@@ -247,6 +264,7 @@ Test methods: `dotnet11.x@NuGetInstaller_VersionDisplay`, `dotnet11.x@NuGetInsta
 - `NuGetInstaller-System-ErrorHandling-Report`:
   - `NuGetInstaller_UnknownArgument_InvalidFlag_ReturnsNonZeroExitCode`
   - `NuGetInstaller_UnknownArgument_InvalidFlag_ReportsErrorMessage`
+  - `NuGetInstaller_LogFlag_FollowedByOption_ReportsMissingValue`
 - `NuGetInstaller-System-ErrorHandling-MissingFile`:
   - `NuGetInstaller_InstallPackages_MissingConfigFile_ReportsErrorAndReturnsNonZeroExitCode`
 - `NuGetInstaller-System-ErrorHandling-MalformedXml`:
@@ -266,6 +284,14 @@ Test methods: `dotnet11.x@NuGetInstaller_VersionDisplay`, `dotnet11.x@NuGetInsta
   - `windows@NuGetInstaller_VersionDisplay`
   - `ubuntu@NuGetInstaller_VersionDisplay`
   - `macos@NuGetInstaller_VersionDisplay`
+- `NuGetInstaller-System-ErrorReporting`:
+  - `NuGetInstaller_LogFlag_FollowedByOption_ReportsMissingValue`
+  - `NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError`
+  - `NuGetInstaller_InstallPackages_MalformedConfigFile_ReportsErrorAndReturnsNonZeroExitCode`
+- `NuGetInstaller-System-OutputFolder`:
+  - `NuGetInstaller_OutputFiles_MissingFolder_CreatesFolders`
+  - `NuGetInstaller_LogFlag_FolderCannotBeCreated_ReportsError`
+  - `NuGetInstaller_ResultsFlag_FolderCannotBeCreated_ReportsError`
 - `NuGetInstaller-Platform-Windows`:
   - `windows@NuGetInstaller_VersionDisplay`
   - `windows@NuGetInstaller_HelpDisplay`

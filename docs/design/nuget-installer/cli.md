@@ -104,11 +104,13 @@ exit code 1.
 Additional error cases handled by `Context.Create`:
 
 - **Missing required value**: If a flag that requires a value (e.g., `--results`, `--log`,
-  `--depth`, `-o`) is the last argument with no following value, `ArgumentException` is
-  thrown with a message identifying the flag and what is required.
-- **Log file open failure**: If the file path provided to `--log` cannot be created or
-  opened (e.g., directory does not exist, insufficient permissions), `Context.Create`
-  throws `InvalidOperationException`. `Program.Main` catches this and writes
+  `--depth`, `-o`) is the last argument, or is followed by a token that starts with `-` (such as
+  another option of the tool), `ArgumentException` is thrown with a message identifying the flag
+  and what is required. Argument exceptions carry no parameter name, so the printed message has
+  no `(Parameter 'args')` suffix.
+- **Log file open failure**: A missing folder of the `--log` file is created first. If that
+  folder cannot be created or the file cannot be opened (e.g., a file has the folder's name,
+  insufficient permissions), `Context.Create` throws `InvalidOperationException`. `Program.Main` catches this and writes
   `Error: <message>` to stderr, returning exit code 1.
 - **Argument errors and `--silent`/`--log`**: The exceptions above are thrown while the
   arguments are parsed, before `--silent` and `--log` take effect, so `Program.Main` always
