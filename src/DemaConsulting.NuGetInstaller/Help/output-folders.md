@@ -43,22 +43,29 @@ examples:
     content: '{{tool}} packages.config -o flat -x'
     expect: 'Installed Example.Tools 2.0.0'
 ---
-Each package is extracted into its own folder inside the output folder.
-`-o <dir>` (or `-OutputDirectory <dir>`) names the output folder; without
-it, the tool uses the current folder. The tool creates the output folder
-when it does not exist.
+Each package is extracted into its own folder inside the output folder. -o (or -OutputDirectory) names the output
+folder; without it, the tool uses the current folder. The tool creates the output folder when it does not exist.
 
-**Folder names.** A package folder is named `{Id}.{Version}`, such as
-`Example.Tools.2.0.0` for the command that [[#install]] prints. With
-`-x` (or `-ExcludeVersion`) it is named `{Id}` only, such as
-`Example.Tools`, as in [[#flat]]. The id and the version are
-written as the packages.config file writes them.
+```shell
+{{tool}} packages.config -o packages
+{{tool}} packages.config -o flat -x
+```
 
-**Re-runs.** When the folder of a package already exists, the tool does
-not touch it and prints `Skipping <id> <version> (already exists)`, as
-the command from [[#again]] shows. A second run is therefore fast and
-safe in CI. With `-x`, the folder name has no version, so a new version
-in packages.config is not installed until you delete the old folder.
+## Folder names
 
-**Cache.** The tool extracts each package from the NuGet global packages
-folder, which keeps a copy of every package; see [[package-sources]].
+- Default: ID.VERSION, such as packages/Example.Tools.2.0.0 (example: [[#install]]).
+- With -x (or -ExcludeVersion): ID only, such as flat/Example.Tools (example: [[#flat]]).
+
+The id and the version are written as the packages.config file writes them.
+
+## Re-runs
+
+When the folder of a package already exists, the tool does not touch it and prints
+`Skipping ID VERSION (already exists)` (example: [[#again]]). A second run is therefore fast and safe in CI. With
+-x, the folder name has no version, so a new version in packages.config is not installed until you delete the old
+folder.
+
+## Cache
+
+The tool extracts each package from the NuGet global packages folder, which keeps a copy of every package (more in
+[[package-sources]]).

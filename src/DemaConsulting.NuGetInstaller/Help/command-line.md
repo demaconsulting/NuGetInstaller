@@ -41,47 +41,56 @@ examples:
     exit: 1
     expect: 'Error: -o requires a directory argument'
 ---
-`{{tool}} [packages.config] [options]` installs the packages that a
-packages.config file lists. An argument that does not start with `-` is
-the path of that file; without one, the tool reads `packages.config` in
-the current folder. When several paths are given, the last one is used.
+`{{tool}} [FILE] [options]` installs the packages that the packages.config file FILE lists; without FILE, it reads
+packages.config in the current folder. Every operation is an option; the only command is `{{tool}} help`. Common
+runs:
 
-| Option | Meaning |
-| --- | --- |
-| `-o`, `-OutputDirectory <dir>` | Install into this folder; default the current folder. |
-| `-x`, `-ExcludeVersion` | Name each package folder `{Id}`, not `{Id}.{Version}`. |
-| `-v`, `--version` | Print only the version. |
-| `-?`, `-h`, `--help` | Print the short usage text. |
-| `--silent` | Hide console output. Errors still set exit code 1. |
-| `--log <file>` | Also write the output to a file. A missing folder is created. |
-| `--validate` | Run the self-tests; see [[self-validation]]. |
-| `--results <file>` | Write the self-test results as `.trx` or `.xml`. |
-| `--depth <n>` | First heading level of the self-test report, 1 to 6. |
+```shell
+{{tool}} packages.config -o packages
+{{tool}} packages.config -o packages -x
+{{tool}} packages.config -o packages --silent --log install.log
+```
 
-Write the options exactly as shown: they are case-sensitive, and
-`-o`, `-OutputDirectory`, `-x`, and `-ExcludeVersion` take one dash.
-`--result` is the same as `--results`, and the default `--depth` is 1.
-See [[output-folders]] for `-o` and `-x`.
+## Options
 
-**Order.** `--version`, when all arguments are valid, prints only the
-version and skips everything else. Without it, the tool prints a banner,
-then handles the first of `--help`, `--validate`, or the install.
-The command that [[#silent-log]] prints writes the version to the log
-file only.
+- FILE: The packages.config file to read: an argument that does not start with `-`. When several are given, the
+  last one is used.
+- -o DIR, -OutputDirectory DIR: Install into DIR; default the current folder ([[output-folders]]).
+- -x, -ExcludeVersion: Name each package folder ID, not ID.VERSION.
+- --silent: Hide console output. Errors still exit 1.
+- --log FILE: Also write the output to FILE, replacing it. A missing folder is created.
+- --validate: Run the self-tests ([[self-validation]]).
+- --results FILE: With --validate, save the results as TRX (.trx) or JUnit (.xml). --result is the same.
+- --depth N: First heading level of the self-test report, 1 to 6; default 1.
+- -v, --version: Print only the version.
+- -?, -h, --help: Print the short usage text.
 
-**Errors.** An unknown argument, as in [[#unknown-option]],
-or an option without its value, as in [[#missing-value]],
-prints `Error: ...` and exits 1. These errors are found before `--silent`
-and `--log` take effect, so they are always printed and never logged.
-Errors found later, such as a results file that cannot be written,
-follow `--silent` and `--log`, and also exit 1.
+Write the options exactly as shown: they are case-sensitive, and -o, -OutputDirectory, -x, and -ExcludeVersion take
+one dash.
 
-**Exit codes.** 0 means success. 1 means an error: a wrong argument, a log
-file that cannot be opened, a missing or invalid packages.config, a
-package or version that no source has, or a failed self-test. 2 means a
-wrong use of `help`, such as an unknown topic; see [[troubleshooting]].
+## Order of a run
 
-**Help.** `help` is a command, not an option, and must be the first
-argument, in any letter case. `--silent` and `--log` do not apply to it,
-and an unknown topic exits 2. To install from a packages.config file
-named `help`, give its path as `./help`.
+--version, when all arguments are valid, prints only the version and skips everything else; with --silent and
+--log, the version goes to the log file only (example: [[#silent-log]]). Without --version, the tool prints a banner,
+then handles the first of --help, --validate, or the install.
+
+## Errors and exit codes
+
+An unknown argument or an option without its value prints `Error: ...` and exits 1 (examples: [[#unknown-option]],
+[[#missing-value]]). A value that starts with `-` counts as missing, so `--log --silent` is an error, and so is a
+--depth outside 1 to 6.
+
+Errors that stop the run print `Error: MESSAGE` and exit 1: a wrong argument, a log file that cannot be opened, an
+invalid packages.config, or a package that cannot be installed. They are printed even with --silent and are never
+logged. A missing packages.config file, a failed self-test, and a results file that cannot be written follow --silent
+and --log instead, and also exit 1.
+
+- 0: Success.
+- 1: An error: a wrong argument, a log file that cannot be opened, a missing or invalid packages.config, a package
+  or version that no source has, a failed self-test, or a results file problem.
+- 2: A wrong use of help, such as an unknown topic ([[troubleshooting]]).
+
+## Help
+
+help is a command, not an option, and must be the first argument, in any letter case. --silent and --log do not
+apply to it. To install from a packages.config file named help, give its path as ./help.

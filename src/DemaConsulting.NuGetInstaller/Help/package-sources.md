@@ -44,53 +44,61 @@ examples:
         </packageSourceMapping>
       </configuration>
 ---
-The tool downloads packages with the NuGet client, so it uses the same
-nuget.config files as `dotnet restore`.
+The tool downloads packages with the NuGet client, so it uses the same nuget.config files as `dotnet restore`.
+Without a nuget.config of your own, the sources of the user configuration apply, which is normally nuget.org. To add
+a private feed or a local folder of packages, put a nuget.config next to packages.config (full file: [[#full]]).
 
-**Discovery.** The tool reads the nuget.config file in the folder of the
-packages.config file and in every folder above it, then the user
-configuration: `%AppData%\NuGet\NuGet.Config` on Windows and
-`~/.nuget/NuGet/NuGet.Config` on Linux and macOS. Without a nuget.config
-of your own, the sources of the user configuration apply, which is
-normally nuget.org. `<clear />` drops the sources of the folders above
-and of the user configuration, as in [[#full]].
+## Where the tool looks
 
-**Local feeds.** A source can be a folder of `.nupkg` files. A relative
-path is relative to the folder of the nuget.config file that names it:
+The tool reads the nuget.config file in the folder of the packages.config file and in every folder above it, then
+the user configuration:
+
+- Windows: `%AppData%\NuGet\NuGet.Config`
+- Linux and macOS: `~/.nuget/NuGet/NuGet.Config`
+
+`<clear />` drops the sources of the folders above and of the user configuration, as in the full file.
+
+## Local feeds
+
+A source can be a folder of .nupkg files. A relative path is relative to the folder of the nuget.config file that
+names it:
 
 ```xml
 <add key="local" value="feed" />
 ```
 
-**Credentials.** For a private feed, add `packageSourceCredentials` for
-the key of its source, as [[#full]] shows. NuGet replaces
-`%FEED_TOKEN%` with the environment variable `FEED_TOKEN`, so CI can pass
-a secret token without writing it to the file. Never commit a token. A
-credential provider, such as the Azure Artifacts credential provider, is
-used when it is installed.
+## Credentials
 
-**Source mapping.** With `packageSourceMapping`, a package is only looked
-for on the sources that are mapped to its id. In [[#full]],
-`Example.*` packages come from `company` and all others from nuget.org.
+For a private feed, add `packageSourceCredentials` for the key of its source, as in the full file. NuGet replaces
+`%FEED_TOKEN%` with the environment variable FEED_TOKEN, so CI can pass a secret token without writing it to the
+file. Never commit a token. A credential provider, such as the Azure Artifacts credential provider, is used when it
+is installed.
 
-**Cache.** Every package is first stored in the NuGet global packages
-folder, normally `~/.nuget/packages`, and reused from there, so a second
-run needs no network. The environment variable `NUGET_PACKAGES` or the
-`globalPackagesFolder` setting of nuget.config moves this folder.
+## Source mapping
 
-**Self-validation.** `--validate` uses the nuget.config files of the
-current folder, not those of a packages.config file; see
-[[self-validation]].
+With `packageSourceMapping`, a package is only looked for on the sources that are mapped to its id. In the full
+file, `Example.*` packages come from company and all others from nuget.org.
 
-**Installing the tool.** `dotnet tool install` and `dotnet tool restore`
-read the nuget.config files of the current folder too. When these clear
-nuget.org or map `DemaConsulting.NuGetInstaller` to another source, the
-tool install fails. Then do one of these:
+## Cache
 
-- Add `--configfile <file>` with a nuget.config that lists nuget.org.
-- Add `--add-source https://api.nuget.org/v3/index.json`. This fails
-  when the nuget.config has a `packageSourceMapping`.
-- In the `packageSourceMapping`, map the pattern
-  `DemaConsulting.NuGetInstaller` to nuget.org.
-- For a global install (`-g`), run it outside the repository, for
-  example with `working-directory: ${{ runner.temp }}` in GitHub Actions.
+Every package is first stored in the NuGet global packages folder, normally `~/.nuget/packages`, and reused from
+there, so a second run needs no network. The environment variable NUGET_PACKAGES or the `globalPackagesFolder`
+setting of nuget.config moves this folder.
+
+## Self-validation
+
+--validate uses the nuget.config files of the current folder, not those of a packages.config file (more in
+[[self-validation]]).
+
+## Installing the tool
+
+`dotnet tool install` and `dotnet tool restore` read the nuget.config files of the current folder too. When these
+clear nuget.org or map DemaConsulting.NuGetInstaller to another source, the tool install fails. Then do one of
+these:
+
+- Add `--configfile FILE` with a nuget.config that lists nuget.org.
+- Add `--add-source https://api.nuget.org/v3/index.json`. This fails when the nuget.config has a
+  `packageSourceMapping`.
+- In the `packageSourceMapping`, map the pattern DemaConsulting.NuGetInstaller to nuget.org.
+- For a global install (-g), run it outside the repository, for example with
+  `working-directory: ${{ runner.temp }}` in GitHub Actions.

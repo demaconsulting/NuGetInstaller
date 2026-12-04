@@ -73,43 +73,55 @@ examples:
     content: '{{tool}} help packages-config'
     expect: 'targetFramework'
 ---
-{{tool}} {{version}} is a .NET tool.
-It installs the NuGet packages that a packages.config file lists into a
-folder, as `nuget.exe install` does.
+{{tool}} installs the NuGet packages that a packages.config file lists into a folder, as `nuget.exe install` does.
 
-1. **Install it.** The tool needs the .NET 10 SDK or later. For a
-   repository or CI, install it as a local tool. Run the commands
-   that [[#install-local]] prints once, without
-   `dotnet new tool-manifest` when `.config/dotnet-tools.json` exists, and
-   commit that file. In GitHub Actions, copy the steps that
-   [[#ci-steps]] prints. They set up .NET 10 with
-   `actions/setup-dotnet`, run `dotnet tool restore`, and then run
-   `dotnet {{tool}}`. For one machine, install it globally and run it
-   as `{{tool}}`:
+1. Install it in your repository as a local tool (needs the .NET 10 SDK or later). A local tool runs as
+   `dotnet {{tool}}`, as in every command below:
 
-   ```bash
-   dotnet tool install -g DemaConsulting.NuGetInstaller
+   ```shell
+   dotnet new tool-manifest
+   dotnet tool install --local DemaConsulting.NuGetInstaller
    ```
 
-   `dotnet tool install` and `dotnet tool restore` also read the
-   nuget.config files of the current folder. If they clear nuget.org or
-   map this package away from it, the install fails; see
-   [[package-sources]].
+2. Check it. The first command prints the version; the second runs the built-in self-tests, which download a
+   package from nuget.org (more in [[self-validation]]):
 
-2. **Check it.** The command that [[#version]] prints shows the version.
-   The command from [[#validate]] runs the built-in
-   self-tests, which download a package from nuget.org;
-   see [[self-validation]].
-3. **List the packages.** Write a packages.config file with one `package`
-   element for each package, as [[#first]] shows;
-   see [[packages-config]].
-4. **Install them.** The command that [[#install]] prints
-   installs every listed package into the folder `packages`; see
-   [[output-folders]]. The packages come from the sources of your
-   nuget.config files, normally nuget.org; see [[package-sources]].
-   The examples in this help use the packages `Example.Tools` and
-   `Example.Headers` from a local test feed: use your own package ids.
+   ```shell
+   dotnet {{tool}} --version
+   dotnet {{tool}} --validate
+   ```
 
-Print any help topic with `{{tool}} help <topic>`, as in the command that
-[[#topic]] prints. Add `--search <words>` to find a topic, and `--json` to
-get any help answer as JSON.
+3. Write a packages.config file with one `package` element for each package, each with its exact version (full
+   file: [[#first]]; more in [[packages-config]]).
+
+4. Install the listed packages into the folder packages (more in [[output-folders]]):
+
+   ```shell
+   dotnet {{tool}} packages.config -o packages
+   ```
+
+   The packages come from the sources of your nuget.config files, normally nuget.org (more in
+   [[package-sources]]).
+
+The other topics write commands as `{{tool}} ...`, the global form; with a local tool, start them with
+`dotnet {{tool}}`. Print a topic with `dotnet {{tool}} help TOPIC`, find one with
+`dotnet {{tool}} help --search WORDS`, and add --json to get any help answer as JSON. The examples in this help use
+the packages Example.Tools and Example.Headers from a local test feed: use your own package ids.
+
+## Install details
+
+Skip `dotnet new tool-manifest` when .config/dotnet-tools.json already exists, and commit that file. In GitHub
+Actions, set up .NET 10 with actions/setup-dotnet, run `dotnet tool restore`, and then run `dotnet {{tool}}` (full
+steps: [[#ci-steps]]).
+
+`dotnet tool install` and `dotnet tool restore` also read the nuget.config files of the current folder. If they clear
+nuget.org or map this package away from it, the install fails (fixes in [[package-sources]]).
+
+For one machine, install it globally and run it as {{tool}}, without the `dotnet` prefix. A global {{tool}} and a
+local one can be different versions:
+
+```shell
+dotnet tool install -g DemaConsulting.NuGetInstaller
+```
+
+This help describes {{tool}} {{version}}.
