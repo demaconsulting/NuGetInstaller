@@ -69,6 +69,7 @@ sections:
           - NuGetInstaller-HelpCommand-HelpVerb
           - NuGetInstaller-HelpCommand-ValidCards
           - NuGetInstaller-HelpCommand-LineWidth
+          - NuGetInstaller-HelpCommand-TerminalWidth
         tests:
           - CliSubsystem_HelpCommand_TopicRequested_PrintsTopic
 

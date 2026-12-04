@@ -55,46 +55,33 @@ examples:
     exit: 1
     expect: 'is not a valid version string'
 ---
-Each paragraph starts with the message that the tool prints.
+Find the message you see, then apply the fix after it.
 
-**`packages.config not found: <path>`.** The file does not exist, as in
-[[#no-file]]. Run the tool in the folder of the file, or name the file.
-The message says packages.config whatever the file is named.
+- `packages.config not found: FILE`: The file does not exist (example: [[#no-file]]). Run the tool in the folder
+  of the file, or name the file. The message says packages.config whatever the file is named.
+- `was not found in any configured NuGet source`: No source has this package version (example:
+  [[#missing-package]]). Check the id and the version, the nuget.config files that the tool reads, the package source
+  mapping, and the credentials of a private feed ([[package-sources]]).
+- `is not a valid version string`: The version is a range or a floating version (example: [[#range]]). Write the
+  exact version ([[packages-config]]).
+- `Package element missing 'id' attribute`: A `package` element has no id, or no version when the message says
+  'version'. Add it.
+- `Could not find file` and a .nupkg path: A version is not in its normal form, such as 2.0 or 2.0.0.0 for 2.0.0.
+  Write the version as the package source shows it.
+- An XML message, such as `There is an unclosed literal string`: The packages.config file is not valid XML. Fix the
+  file.
+- `Skipping ID VERSION (already exists)`: The package folder exists from an earlier run. With -x, a changed version
+  is not installed until you delete the folder ([[output-folders]]).
+- `Unsupported argument` or `requires`: An option is misspelled or has no value. Options are case-sensitive
+  ([[command-line]]).
+- `Failed to open log file`: The --log file, or its folder, cannot be created, for example because a file has the
+  folder's name.
+- `NuGetInstaller_InstallPackage - FAILED`: The self-tests could not download their test package
+  ([[self-validation]]).
+- `Unknown help card`: `{{tool}} help TOPIC` names no topic, and exits 2. The message lists the topics.
 
-**`Package '<id>' version '<version>' was not found in any configured
-NuGet source.`** No source has this package version, as in
-[[#missing-package]]. Check the id and the version, the
-nuget.config files that the tool reads, the package source mapping, and
-the credentials of a private feed; see [[package-sources]]. This message
-is printed even with `--silent` and is not logged.
+## Other symptoms
 
-**`'<version>' is not a valid version string.`** The version is a range
-or a floating version, as in [[#range]]. Write the exact
-version; see [[packages-config]]. This message is printed even with
-`--silent` and is not logged.
-
-**`Package element missing 'id' attribute`.** A `package` element has no
-`id` (or no `version`). Add it.
-
-**An XML message, such as `There is an unclosed literal string`.** The
-packages.config file is not valid XML. Fix the file.
-
-**`Could not find file` and a `.nupkg` path.** A version is not in its
-normal form, such as `2.0` or `2.0.0.0` for `2.0.0`. Write the version
-as the package source shows it.
-
-**`Skipping <id> <version> (already exists)`.** The package folder exists
-from an earlier run. With `-x` a changed version is not installed until
-you delete the folder; see [[output-folders]].
-
-**`Unsupported argument`** or **`requires`.** An option is misspelled or
-has no value. Options are case-sensitive; see [[command-line]].
-
-**`Failed to open log file`.** The `--log` file, or its folder, cannot be
-created, for example because a file has the folder's name.
-
-**`NuGetInstaller_InstallPackage - FAILED`.** The self-tests could not
-download their test package; see [[self-validation]].
-
-**An unknown help topic.** `{{tool}} help <topic>` exits 2 and names the
-topic. Run `{{tool}} help` for the list of topics.
+A run prints nothing: --silent hides almost all output, so read the exit code; 0 means success and 1 means any
+error. Errors that stop the run, such as a package that no source has or a version that is not valid, are still
+printed with --silent and are not written to the --log file (more in [[command-line]]).
