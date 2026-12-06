@@ -70,8 +70,8 @@ Test method: `NuGetInstaller_HelpFlag_FlagProvided_OutputsUsageInformation`
 
 ### Help Topics Scenario
 
-Verifies that the tool lists every help topic with its command, without the banner, and exits
-with code 0 when the `help` command is passed as the only argument.
+Verifies that the tool lists every help topic with its description under the topic index header,
+without the banner, and exits with code 0 when the `help` command is passed as the only argument.
 
 Test method: `NuGetInstaller_HelpTopics_HelpVerb_ListsTopics`
 

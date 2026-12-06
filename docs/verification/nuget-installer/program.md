@@ -61,8 +61,8 @@ banner and returns exit code 0.
 
 Test method:
 
-- `Program_Main_WithHelpVerb_PrintsHelpIndex` — asserts the topic index is printed, the banner
-  is not, and the exit code is 0
+- `Program_Main_WithHelpVerb_PrintsHelpIndex` — asserts the topic index header and a root topic are
+  printed, the banner is not, and the exit code is 0
 
 #### Validate Scenario
 
