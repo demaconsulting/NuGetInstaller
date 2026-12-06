@@ -586,11 +586,7 @@ public class IntegrationTests
 
         // Assert: every topic is listed with its description under the topic index header, without the banner
         Assert.Equal(0, exitCode);
-        Assert.Contains($"Help topics ({HelpCommand.ToolName} help <topic>):", output);
-        foreach (var topic in HelpCommand.RootCardIds)
-        {
-            Assert.Contains($"\n{topic} ", output.Replace("\r\n", "\n"));
-        }
+        HelpIndexAssert.ListsEveryRootTopic(output);
 
         Assert.DoesNotContain("Copyright", output);
     }

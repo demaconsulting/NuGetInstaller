@@ -65,11 +65,7 @@ public class HelpCommandTests
         // Assert: the command answered, succeeded, and listed every root topic under the topic index header
         Assert.True(answered);
         Assert.Equal(0, exitCode);
-        Assert.Contains($"Help topics ({HelpCommand.ToolName} help <topic>):", output.ToString());
-        foreach (var topic in HelpCommand.RootCardIds)
-        {
-            Assert.Contains($"\n{topic} ", output.ToString());
-        }
+        HelpIndexAssert.ListsEveryRootTopic(output.ToString());
     }
 
     /// <summary>
