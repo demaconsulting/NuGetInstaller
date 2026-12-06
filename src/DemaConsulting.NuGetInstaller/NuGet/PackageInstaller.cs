@@ -39,7 +39,7 @@ internal static class PackageInstaller
     /// <param name="configRoot">
     ///     The directory from which to discover the applicable <c>nuget.config</c> (typically the
     ///     directory containing the <c>packages.config</c> file). When <see langword="null"/>,
-    ///     <see cref="NuGetCache.EnsureCachedAsync(string, string, string?, System.Threading.CancellationToken)"/>
+    ///     <see cref="NuGetCache.EnsureCachedAsync(string, string, string, NuGetCacheOptions, System.Threading.CancellationToken)"/>
     ///     falls back to the current working directory.
     /// </param>
     /// <returns>A task representing the asynchronous operation.</returns>
@@ -72,7 +72,7 @@ internal static class PackageInstaller
     /// <param name="excludeVersion">When <see langword="true"/>, use {Id}/ folder naming instead of {Id}.{Version}/.</param>
     /// <param name="configRoot">
     ///     The directory from which to discover the applicable <c>nuget.config</c>, forwarded to
-    ///     <see cref="NuGetCache.EnsureCachedAsync(string, string, string?, System.Threading.CancellationToken)"/>.
+    ///     <see cref="NuGetCache.EnsureCachedAsync(string, string, string, NuGetCacheOptions, System.Threading.CancellationToken)"/>.
     /// </param>
     /// <returns>A task representing the asynchronous operation.</returns>
     private static async Task InstallPackageAsync(
