@@ -240,7 +240,7 @@ nuget-installer --log output.log
 The following command-line options are supported:
 
 | Option | Description |
-| --- | --- |
+| --------------------------------------- | ------------------------------------------------------------ |
 | `[packages.config]` | Path to packages.config (default: packages.config) |
 | `-x`, `-ExcludeVersion` | Name output folder {Id}/ instead of {Id}.{Version}/ |
 | `-o`, `-OutputDirectory <dir>` | Output directory (default: current directory) |

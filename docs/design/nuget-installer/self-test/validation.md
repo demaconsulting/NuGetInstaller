@@ -81,7 +81,7 @@ execution continues with the next test.
 #### Dependencies
 
 | Dependency | Direction | Purpose |
-| --- | --- | --- |
+| ------------------------------ | ----------- | ---------------------------------------------- |
 | `Context` | Uses | Output channel for header and summary lines. |
 | `Program` | Uses | `Program.Run` called to exercise the tool. |
 | `PathHelpers` | Uses | `SafePathCombine` for temp-dir file paths; `CreateParentDirectory` for the results folder. |
@@ -92,5 +92,5 @@ execution continues with the next test.
 #### Callers
 
 | Caller | Direction | Purpose |
-| --- | --- | --- |
+| ----------- | ----------- | ------------------------------------------------------------- |
 | `Program` | Calls | Invokes `Validation.Run` when the user passes `--validate`. |
