@@ -11,7 +11,7 @@ of the system in `docs/sysml2/model/ots.sysml`, and each unit that uses one decl
 it:
 
 | OTS Item | Role |
-| :--- | :--- |
+| :---------- | :---------------------------------------------------------------------------- |
 | HelpCards | Serves the built-in `help` command and tests the help cards; used by `HelpCommand` |
 | NuGet.Caching | Resolves packages into the NuGet global package cache; used by `PackageInstaller` |
 | TestResults | Models the self-validation results and writes TRX or JUnit XML; used by `Validation` |

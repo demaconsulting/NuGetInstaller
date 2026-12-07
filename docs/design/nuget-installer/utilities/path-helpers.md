@@ -75,7 +75,7 @@ opening the log file) and `Validation` (before writing the results file).
 #### Error Handling
 
 | Exception | Condition |
-| --- | --- |
+| --------------------------- | ---------------------------------------------------------------------------- |
 | `ArgumentNullException` | `basePath` or `relativePath` is null. |
 | `ArgumentException` | Resolved path escapes the base directory (traversal or rooted path). |
 | `ArgumentException` | A path component is invalid (from `Path.Combine` or `Path.GetFullPath`). |

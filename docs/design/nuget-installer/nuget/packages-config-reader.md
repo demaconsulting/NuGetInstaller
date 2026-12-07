@@ -44,7 +44,7 @@ Reads and parses a packages.config file.
 `Read` throws the following exceptions:
 
 | Exception | Condition |
-| --- | --- |
+| ------------------------------ | ----------------------------------------------------------------------- |
 | `InvalidOperationException` | The file is not found, or `id`/`version` attribute is missing. |
 | `XmlException` | The file contains malformed XML; propagated from `XDocument.Load`. |
 

@@ -23,7 +23,7 @@ zip-bomb attacks.
 The class defines two constants:
 
 | Constant | Value | Description |
-| --- | --- | --- |
+| --------------------- | --------------- | ---------------------------------------------------- |
 | `MaxExtractedBytes` | 1 073 741 824 | Maximum bytes that may be extracted (1 GB ceiling) |
 | `CopyBufferSize` | 81 920 | Buffer size (80 KiB) used when copying entry data |
 

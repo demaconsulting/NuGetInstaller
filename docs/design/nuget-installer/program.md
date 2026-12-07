@@ -17,7 +17,7 @@ that `Context` exposes and calling the correct handler.
 `Program` holds no instance state. Its single static property is:
 
 | Field | Type | Description |
-| --- | --- | --- |
+| ----------- | ---------- | ---------------------------------------------------------------- |
 | `Version` | `string` | The tool version from `AssemblyInformationalVersionAttribute`. |
 
 ### Methods
@@ -109,7 +109,7 @@ Reads `AssemblyInformationalVersionAttribute` from the executing assembly, falli
 ### Interactions
 
 | Dependency | Direction | Purpose |
-| --- | --- | --- |
+| ------------------------ | ----------- | -------------------------------------------------- |
 | `HelpCommand` | Uses | Offers the arguments to `TryRun` first; `PrintHelp` writes `Footer` |
 | `Context` | Uses | Reads flags; calls `WriteLine`/`WriteError` |
 | `Validation` | Uses | Calls `Validation.Run` when validate flag is set |

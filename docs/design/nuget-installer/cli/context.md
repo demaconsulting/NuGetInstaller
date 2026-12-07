@@ -16,7 +16,7 @@ properties. It also owns the two output channels — console and log file — th
 #### Data Model
 
 | Field | Type | Description |
-| --- | --- | --- |
+| ---------------------- | ----------------- | ----------------------------------------------------------------------- |
 | `_logWriter` | `StreamWriter?` | Log file writer; `null` when logging is disabled. |
 | `_hasErrors` | `bool` | Set to `true` on the first `WriteError` call. |
 | `Version` | `bool` | `true` when `-v` or `--version` was passed. |

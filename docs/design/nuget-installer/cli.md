@@ -18,7 +18,7 @@ flags and write output.
 The `Cli` subsystem contains the following software units:
 
 | Unit | File | Responsibility |
-| --- | --- | --- |
+| ----------- | ------------------ | --------------------------------------------------- |
 | `Context` | `Cli/Context.cs` | Argument parsing, output channels, and exit code. |
 | `HelpCommand` | `Cli/HelpCommand.cs` | The built-in `help` command, served from embedded help cards. |
 
@@ -27,7 +27,7 @@ The `Cli` subsystem contains the following software units:
 The `Cli` subsystem exposes the following interface to the rest of the tool:
 
 | Interface | Direction | Description |
-| --- | --- | --- |
+| ----------------------------- | ----------- | ---------------------------------------------------------------------- |
 | `Context.Create` | Outbound | Factory method constructing a `Context` from `string[] args`. |
 | `Context.Version` | Outbound | Indicates whether the version flag was specified. |
 | `Context.Help` | Outbound | Indicates whether the help flag was specified. |

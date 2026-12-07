@@ -17,7 +17,7 @@ external inputs, and creating the missing folder of an output file before it is 
 The `Utilities` subsystem contains the following software unit:
 
 | Unit | File | Responsibility |
-| --- | --- | --- |
+| --------------- | ---------------------------- | --------------------------------------------- |
 | `PathHelpers` | `Utilities/PathHelpers.cs` | Safe path combination, traversal checks, and output folders. |
 
 ### Interfaces
@@ -25,7 +25,7 @@ The `Utilities` subsystem contains the following software unit:
 The `Utilities` subsystem exposes the following interface to the rest of the tool:
 
 | Interface | Direction | Description |
-| --- | --- | --- |
+| ------------------------------- | ----------- | ------------------------------------------------------------------- |
 | `PathHelpers.SafePathCombine` | Outbound | Combines paths, rejecting null inputs and traversal sequences. |
 | `PathHelpers.CreateParentDirectory` | Outbound | Creates the missing folders of an output file path. |
 
@@ -49,7 +49,7 @@ class library types (`Path`, `Directory`, `ArgumentNullException`).
 `SafePathCombine` throws the following exceptions:
 
 | Exception | Condition |
-| --- | --- |
+| -------------------------- | ------------------------------------------------------------------------------------- |
 | `ArgumentNullException` | Either `basePath` or `relativePath` is `null`. |
 | `ArgumentException` | The combined path would escape the base directory (path traversal detected). |
 | `ArgumentException` | The resolved relative path is rooted (e.g., cross-drive reference on Windows). |

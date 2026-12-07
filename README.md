@@ -100,7 +100,7 @@ nuget-installer --silent --log output.log
 ## Command-Line Options
 
 | Option | Description |
-| --- | --- |
+| --------------------------------------- | ------------------------------------------------------------ |
 | `[packages.config]` | Path to packages.config (default: packages.config) |
 | `-x`, `-ExcludeVersion` | Name output folder {Id}/ instead of {Id}.{Version}/ |
 | `-o`, `-OutputDirectory <dir>` | Output directory (default: current directory) |
