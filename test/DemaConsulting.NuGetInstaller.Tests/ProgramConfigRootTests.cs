@@ -36,7 +36,7 @@ namespace DemaConsulting.NuGetInstaller.Tests;
 ///     temporary "repository" containing a <c>nuget.config</c> at its root (defining a local
 ///     folder package source and a private global packages folder, so no real machine state
 ///     is touched) and a nested <c>packages.config</c> in a subdirectory - mirroring the
-///     <c>HiArc.LaunchCode.HardwareSim</c> layout where <c>nuget.config</c> lives several
+///     <c>Example.Org.Simulator</c> layout where <c>nuget.config</c> lives several
 ///     directories above the project's <c>packages.config</c>.
 /// </remarks>
 [Collection("Sequential")]
@@ -56,7 +56,7 @@ public class ProgramConfigRootTests
         //     feed/{id}.{version}.nupkg <- the package content
         //     project/packages.config   <- references the package; several levels of walk-up
         //                                  from here reach nuget.config, matching the real
-        //                                  HardwareSim repo layout
+        //                                  Simulator repo layout
         //     packages/                 <- installer output directory
         //     global-packages/          <- private global packages folder (keeps this test
         //                                  from touching the real machine-wide NuGet cache)
@@ -94,7 +94,7 @@ public class ProgramConfigRootTests
                 </configuration>
                 """);
 
-            // Write packages.config nested below the repo root, matching how HardwareSim's
+            // Write packages.config nested below the repo root, matching how the Simulator repo's
             // packages.config sits several directories below its repo-root nuget.config
             var configPath = Path.Combine(projectDir, "packages.config");
             File.WriteAllText(configPath, $"""
