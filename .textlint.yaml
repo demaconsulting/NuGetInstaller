@@ -50,13 +50,17 @@ words:
   - demaconsulting
   - distinguishability
   - excludeversion
+  - fileshare
   - fontconfig
   - lintmark
   - ncipollo
   - nestings
+  - newpage
   - netstandard
   - Newtonsoft
   - Pango
+  - pdfa
+  - printmark
   - sarif
   - Sarif
   - SARIF
@@ -70,6 +74,7 @@ words:
   - thirdparty
   - unidirectionality
   - venv
+  - Visio
   - yamlfix
   - zipslip
 
