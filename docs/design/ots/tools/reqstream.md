@@ -39,7 +39,7 @@ lint step, and the build-docs job's enforce step after all test and self-validat
 have been accumulated as workflow artifacts.
 
 The generated Markdown files are written to `docs/requirements_report/generated/` and consumed
-by Pandoc to produce the Requirements and Trace Matrix PDFs. ReqStream has no transitive NuGet
+by PrintMark to produce the Requirements and Trace Matrix PDFs. ReqStream has no transitive NuGet
 dependencies that propagate to the main source project; it requires TRX files produced by
 `dotnet test --logger trx` and by `dotnet fileassert --results`, operates entirely at the file
 system level, and requires no network access.

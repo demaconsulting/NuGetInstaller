@@ -25,8 +25,8 @@ evidence:
   The build-docs job runs `dotnet sysml2tools render` to produce one SVG file per declared view
   under `docs/design/generated/`. FileAssert (`SysML2Tools_DesignDiagramsSvg`, `design` tag) then
   asserts that the SVG file of every declared view exists and is well-formed XML, because a compiled
-  PDF with a missing image would not fail the build on its own. Pandoc compiles `docs/design/*.md`,
-  which embed those SVG files by filename, WeasyPrint renders the result to PDF, and FileAssert
+  PDF with a missing image would not fail the build on its own. PrintMark compiles `docs/design/*.md`,
+  which embed those SVG files by filename, drawing them into the PDF, and FileAssert
   asserts its content. A CI build failure at any of these steps is evidence that SysML2Tools did not
   produce the required model validation or diagrams against the real model.
 

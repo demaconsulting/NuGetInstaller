@@ -3,9 +3,9 @@
 ### Required Functionality
 
 FileAssert (`NuGetInstaller-OTS-FileAssert`) shall validate generated documents against
-acceptance criteria. It validates HTML and PDF documents produced during the build, asserting
+acceptance criteria. It validates PDF documents and SVG diagrams produced during the build, asserting
 that each document exists, has a non-trivial size, is structurally valid, and contains
-expected content. It also provides verification evidence for Pandoc and WeasyPrint.
+expected content. It also provides verification evidence for PrintMark.
 
 ### Verification Approach
 

@@ -29,19 +29,19 @@ OTS tools build, test, and document the tool but never ship. They are parts of t
 | OTS Tool | Role |
 | :--- | :--- |
 | BuildMark | Generates build-notes documentation from GitHub Actions metadata |
-| CanvasNet | Renders the diagrams of the documents through its Pandoc filter and draws the hero image |
-| FileAssert | Asserts content of generated HTML, PDF, and SVG files in the build pipeline |
+| CanvasNet | Draws the README hero image and checks that the committed image is current |
+| FileAssert | Asserts content of generated PDF and SVG files in the build pipeline |
 | LintMark | Lints and auto-fixes the Markdown files |
-| Pandoc | Converts Markdown source documents to HTML for each document collection |
+| PrintMark | Compiles the Markdown documentation collections to PDF documents |
 | ReqStream | Enforces requirements traceability against TRX test-result files |
 | ReviewMark | Generates review plan and review report from the review configuration |
 | SarifMark | Converts CodeQL SARIF results into a human-readable Markdown report |
+| SbomMark | Embeds, verifies, and checks the CycloneDX and SPDX SBOMs of the NuGet package |
 | SonarMark | Generates a SonarCloud quality and security metrics report |
 | SonarScanner | Submits the static analysis and coverage of the build to SonarCloud |
 | SysML2Tools | Validates the SysML2 architecture model and renders its views to SVG diagrams |
 | TextLint | Spell-checks the documentation, configuration, and source files |
 | VersionMark | Captures and publishes tool-version information for each CI job |
-| WeasyPrint | Converts HTML documents to PDF for release artifact archiving |
 | xUnit | Discovers, executes, and reports unit tests; produces TRX output |
 | YamlLint | Lints and auto-fixes the YAML files |
 

@@ -13,7 +13,7 @@ Build Notes artifact. This supports reproducibility and compliance traceability 
 tools.
 
 VersionMark is chosen because it operates as a local dotnet tool alongside the other pipeline
-tools, requires no external service, and produces Markdown output compatible with the Pandoc
+tools, requires no external service, and produces Markdown output compatible with the PrintMark
 pipeline.
 
 ### Features Used
@@ -33,7 +33,7 @@ pipeline.
 VersionMark is installed as a .NET local tool defined in `.config/dotnet-tools.json` under the
 package name `demaconsulting.versionmark` and restored with `dotnet tool restore`. Its capture
 manifest is `.versionmark.yaml` at the repository root, which lists every tool whose version
-should be recorded (dotnet, git, dotnet-sonarscanner, pandoc, weasyprint, sarifmark, sonarmark, reqstream,
+should be recorded (dotnet, git, dotnet-sonarscanner, printmark, sarifmark, sonarmark, reqstream,
 buildmark, versionmark, reviewmark, fileassert, textlint, lintmark, sysml2tools, canvasnet).
 
 It is used in three modes across the CI pipeline:
@@ -44,7 +44,7 @@ It is used in three modes across the CI pipeline:
 - **Publish mode** (build-docs job): invoked with `--publish --report <md> --report-depth
   <depth> -- <glob-patterns...>` to merge all captured JSON files matching the glob patterns and
   write the consolidated Markdown versions document, which is included in the Build Notes
-  document and consumed by Pandoc.
+  document and consumed by PrintMark.
 - **Self-validation**: invoked with `--validate --results <trx-file>` to run the built-in
   validation suite and write TRX evidence for ReqStream consumption.
 
