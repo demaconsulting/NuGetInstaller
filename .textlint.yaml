@@ -45,6 +45,7 @@ enableGlobDot: true
 # Project-specific technical terms and tool names
 words:
   - configfile
+  - cyclonedx
   - DEMA
   - Dema
   - demaconsulting
@@ -58,12 +59,15 @@ words:
   - newpage
   - netstandard
   - Newtonsoft
+  - nullglob
   - Pango
   - pdfa
   - printmark
   - sarif
   - Sarif
   - SARIF
+  - sbommark
+  - sboms
   - Sensmetry
   - Setext
   - shopt

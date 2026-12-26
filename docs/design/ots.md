@@ -36,6 +36,7 @@ OTS tools build, test, and document the tool but never ship. They are parts of t
 | ReqStream | Enforces requirements traceability against TRX test-result files |
 | ReviewMark | Generates review plan and review report from the review configuration |
 | SarifMark | Converts CodeQL SARIF results into a human-readable Markdown report |
+| SbomMark | Embeds, verifies, and checks the CycloneDX and SPDX SBOMs of the NuGet package |
 | SonarMark | Generates a SonarCloud quality and security metrics report |
 | SonarScanner | Submits the static analysis and coverage of the build to SonarCloud |
 | SysML2Tools | Validates the SysML2 architecture model and renders its views to SVG diagrams |

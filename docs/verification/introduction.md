@@ -47,6 +47,7 @@ The following OTS tools, which build, test, and document the tool but never ship
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review tracking tool
 - **SarifMark** — SARIF report processor
+- **SbomMark** — package SBOM generation and checking tool
 - **SonarMark** — SonarCloud quality reporter
 - **SonarScanner** — SonarCloud static analysis scanner
 - **SysML2Tools** — architecture model validation and diagram rendering tool

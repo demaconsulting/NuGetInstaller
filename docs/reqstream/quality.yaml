@@ -70,6 +70,23 @@ sections:
           - SonarMark_HotSpotsRetrieval
           - SonarMark_MarkdownReportGeneration
 
+      - id: NuGetInstaller-Quality-PackageSbom
+        title: The tool package shall embed accurate, verifiable CycloneDX and SPDX SBOMs meeting NTIA minimum elements.
+        tags:
+          - quality
+        justification: |
+          Consumers inventory the components of a package from its SBOM, so the SBOM must describe every
+          component that the package ships. SbomMark generates the SBOMs during packing, and verifies,
+          checks, extracts, and reports them in CI. The SBOMs are consumed by package users and release
+          reviewers, not by tool callers. This grouping requirement links the SbomMark OTS requirement
+          to the quality root so it participates in orphan detection without being falsely reported as
+          disconnected from tool functionality.
+        children:
+          - NuGetInstaller-OTS-SbomMark
+        tests:
+          - SbomMarkTool_VerifyPackage
+          - SbomMark_PackageSboms
+
       - id: NuGetInstaller-Quality-PeerReview
         title: The repository shall generate and enforce peer-review plans and reports for all reviewable files.
         tags:

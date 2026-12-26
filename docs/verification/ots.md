@@ -43,6 +43,7 @@ The verification evidence of the OTS tools is in `ots/tools/`:
 | ReqStream | Self-validation |
 | ReviewMark | Self-validation |
 | SarifMark | Self-validation |
+| SbomMark | Self-validation, `verify` and `check` of the package, FileAssert assertion on its SBOMs |
 | SonarMark | Self-validation |
 | SonarScanner | FileAssert check of the submitted analysis task |
 | SysML2Tools | Self-validation and FileAssert diagram validation |

@@ -26,7 +26,7 @@ OTS items are also in scope; each has integration and usage design documented un
 
 - **Runtime OTS**: **HelpCards**, **NuGet.Caching**, **TestResults**.
 - **OTS tools**: **BuildMark**, **CanvasNet**, **FileAssert**, **LintMark**, **PrintMark**,
-  **ReqStream**, **ReviewMark**, **SarifMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
+  **ReqStream**, **ReviewMark**, **SarifMark**, **SbomMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
   **TextLint**, **VersionMark**, **xUnit**, **YamlLint**.
 
 The following topics are out of scope:
