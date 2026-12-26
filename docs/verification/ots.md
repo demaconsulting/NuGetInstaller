@@ -39,7 +39,7 @@ The verification evidence of the OTS tools is in `ots/tools/`:
 | CanvasNet | Self-validation |
 | FileAssert | Self-validation |
 | LintMark | Self-validation |
-| Pandoc | FileAssert document validation |
+| PrintMark | FileAssert document validation |
 | ReqStream | Self-validation |
 | ReviewMark | Self-validation |
 | SarifMark | Self-validation |
@@ -48,6 +48,5 @@ The verification evidence of the OTS tools is in `ots/tools/`:
 | SysML2Tools | Self-validation and FileAssert diagram validation |
 | TextLint | Self-validation |
 | VersionMark | Self-validation |
-| WeasyPrint | FileAssert document validation |
 | xUnit | Test run of the tool |
 | YamlLint | Self-validation |

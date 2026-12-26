@@ -1,15 +1,15 @@
 ## FileAssert OTS Design
 
 DemaConsulting.FileAssert is a .NET dotnet global tool that asserts file content against
-YAML-defined test suites. It validates the HTML and PDF documents produced by Pandoc and
-WeasyPrint during the CI pipeline, ensuring the generated release artifacts meet content and
+YAML-defined test suites. It validates the PDF documents produced by PrintMark during the CI
+pipeline, ensuring the generated release artifacts meet content and
 structural expectations.
 
 ### Purpose
 
 FileAssert acts as the acceptance-test harness for every document collection produced by the
-build. After Pandoc renders each Markdown collection to HTML and WeasyPrint renders the HTML to
-PDF, FileAssert reads a YAML test suite that describes expected content, structural properties,
+build. After PrintMark compiles each Markdown collection to PDF, FileAssert reads a YAML test
+suite that describes expected content, structural properties,
 and file-existence rules, and reports the outcome as TRX evidence that ReqStream then consumes
 via `--enforce`.
 
@@ -30,7 +30,7 @@ dotnet global tool that requires no wrapper code.
 FileAssert is installed as a .NET local tool defined in `.config/dotnet-tools.json` under the
 package name `demaconsulting.fileassert` and restored with `dotnet tool restore`. It reads its
 test suite from `.fileassert.yaml` at the repository root, which defines named test scenarios
-(one per generated HTML/PDF document collection) that each specify the file under test, the
+(one per generated PDF document collection) that each specify the file under test, the
 expected size floor, and the content assertions that must hold; all runtime options are
 otherwise supplied on the command line. The CI pipeline invokes it once per document collection
 in the build-docs job, each invocation writing a TRX result file to `artifacts/`.

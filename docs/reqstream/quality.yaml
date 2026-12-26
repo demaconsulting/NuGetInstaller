@@ -86,24 +86,21 @@ sections:
           - ReviewMark_ReviewReportGeneration
 
       - id: NuGetInstaller-Quality-DocumentationGeneration
-        title: The repository shall generate design and build documentation in distributable HTML and PDF formats.
+        title: The repository shall generate design and build documentation in distributable PDF format.
         tags:
           - quality
         justification: |
-          Documentation generation outcomes (Pandoc HTML rendering, WeasyPrint PDF rendering,
+          Documentation generation outcomes (PrintMark PDF compilation, the CanvasNet hero image,
           and FileAssert document validation) are consumed by maintainers browsing
           documentation, not by tool callers at runtime. This requirement roots those OTS
           requirements so they are not orphaned.
         children:
-          - NuGetInstaller-OTS-Pandoc
-          - NuGetInstaller-OTS-WeasyPrint
+          - NuGetInstaller-OTS-PrintMark
           - NuGetInstaller-OTS-FileAssert
-          - NuGetInstaller-OTS-CanvasNet-PandocFilter
           - NuGetInstaller-OTS-CanvasNet-Render
         tests:
-          - Pandoc_BuildNotesHtml
-          - Pandoc_DesignHtml
-          - WeasyPrint_BuildNotesPdf
+          - PrintMark_BuildNotesPdf
+          - PrintMark_DesignPdf
           - FileAssert_VersionDisplay
           - FileAssert_HelpDisplay
 

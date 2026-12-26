@@ -40,10 +40,10 @@ The following runtime OTS items, which ship with the tool, are also verified:
 The following OTS tools, which build, test, and document the tool but never ship, are also verified:
 
 - **BuildMark** — build-notes documentation generator
-- **CanvasNet** — diagram and image rendering tool
+- **CanvasNet** — hero image rendering and comparison tool
 - **FileAssert** — document assertion tool
 - **LintMark** — Markdown lint and auto-fix tool
-- **Pandoc** — Markdown to HTML converter
+- **PrintMark** — Markdown to PDF document compiler
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review tracking tool
 - **SarifMark** — SARIF report processor
@@ -52,7 +52,6 @@ The following OTS tools, which build, test, and document the tool but never ship
 - **SysML2Tools** — architecture model validation and diagram rendering tool
 - **TextLint** — spell-checking tool
 - **VersionMark** — version tracking tool
-- **WeasyPrint** — HTML to PDF converter
 - **xUnit** — unit testing framework
 - **YamlLint** — YAML lint and auto-fix tool
 

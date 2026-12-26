@@ -13,8 +13,8 @@ Build Notes PDF artifact, giving reviewers a permanent record of the build prove
 release.
 
 BuildMark is chosen because it integrates directly with the GitHub Actions event context,
-requiring no manual input, and produces Markdown that is compatible with the Pandoc pipeline
-already used for all other document collections.
+requiring no manual input, and produces Markdown that PrintMark compiles like
+all other document collections.
 
 ### Features Used
 
@@ -33,7 +33,7 @@ invoked in the CI pipeline's build-docs job with the `GH_TOKEN` environment vari
 `secrets.GITHUB_TOKEN`, and with the `--build-version`, `--report`, and `--depth`
 command-line arguments controlling the report content and location; no additional configuration
 files are used. The generated file is placed in `docs/build_notes/generated/build_notes.md`,
-which Pandoc incorporates into the Build Notes HTML document.
+which PrintMark incorporates into the Build Notes PDF.
 
 BuildMark operates as an isolated tool process. Its internal dependencies do not propagate to
 the main source project or the published NuGet package. The tool requires network access to the

@@ -12,7 +12,7 @@ document is compiled into the Code Quality PDF artifact alongside the SonarCloud
 report, giving reviewers a unified view of static analysis results.
 
 SarifMark is chosen because it understands the SARIF format natively and produces Markdown
-output compatible with the Pandoc pipeline, requiring no custom scripting to transform CodeQL
+output compatible with the PrintMark pipeline, requiring no custom scripting to transform CodeQL
 output into the document format.
 
 ### Features Used
@@ -31,6 +31,6 @@ SarifMark in the build-docs job after the CodeQL scanning step has completed and
 workflow artifact.
 
 The generated Markdown file is written to `docs/code_quality/generated/codeql-quality.md` and
-consumed by Pandoc to produce the Code Quality HTML and subsequently the Code Quality PDF.
+consumed by PrintMark to produce the Code Quality PDF.
 SarifMark has no transitive NuGet dependencies that propagate to the main source project and
 requires no network access; it operates entirely on the local SARIF file.
